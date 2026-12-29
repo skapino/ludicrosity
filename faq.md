@@ -43,7 +43,7 @@ Sharing is caring.
 
 ## Can the path split?
 
-Yes. A split tile divides the path in two, and you can build on either branch. When you move through a split, you choose the branch, unless the tile has a rule that decides. All of the paths return to Start when you pass the end.
+Yes. A split tile splits the path into multiple branches, and you can build on any of them. When you move through a split, you choose the branch, unless the tile has a rule that decides. All of the paths return to Start when you pass the end.
 
 ## Does Start count as a space?
 
