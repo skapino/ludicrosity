@@ -23,7 +23,7 @@ In a hurry? Print the [one-page quick start](ludicrosity-quick-start.pdf).
 - 1 game piece per player
 - A way to track points, such as a dial, a score board, or pen and paper. Your memory does not count.
 
-For each player, the tiles must include at least 1 Plus, 1 Minus, 1 Turn and 1 Blank. The rest can be anything. Sharing is caring, so lend tiles to anyone who is short. You can bring extra tiles, but you won’t use them all in one game.
+For each player, the tiles must include at least 1 Plus, 1 Minus, 1 Turn and 1 Blank. The rest can be anything. Sharing is caring, so lend tiles to anyone who is short.
 
 | Players | Tiles per player |
 | --- | --- |
