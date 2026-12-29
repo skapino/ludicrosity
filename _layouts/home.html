@@ -1,0 +1,40 @@
+---
+layout: base
+---
+{% assign h = site.data.home %}
+<main id="main">
+<header class="hero">
+<div class="say">
+<h1><img src="images/logo.png" alt="Ludicrosity!" width="1424" height="259"></h1>
+<p class="strips">{% for t in h.tagline %}<span>{{ t }}</span> {% endfor %}</p>
+<p class="go"><a class="btn" href="rules.html">Learn to play</a> <a class="btn line" href="ludicrosity-quick-start.pdf">Quick start PDF</a></p>
+</div>
+<figure class="photo"><img src="images/table.jpg" alt="A Ludicrosity path on a wooden table, with two game pieces, two dice and a score board" width="1600" height="960"></figure>
+</header>
+<p class="def">{{ h.definition }}</p>
+<section class="paper">
+<h2>{{ h.turn_heading }}</h2>
+<p class="big">{{ h.turn_intro }}</p>
+<ol class="steps">{% for s in h.turn_steps %}
+<li><h3>{{ s.name }}</h3><p>{{ s.text }}</p></li>{% endfor %}
+</ol>
+<div class="path"><img src="images/tile-start.png" alt="Start tile"><img src="images/tile-plus.png" alt="Plus 1 tile"><img src="images/tile-go5.png" alt="Go 5 tile"><img src="images/tile-back3.png" alt="Back 3 tile"><img src="images/tile-minus.png" alt="Minus 1 tile, with a sad face"></div>
+<p class="go"><a class="btn blue" href="rules.html">{{ h.turn_button }}</a></p>
+</section>
+<section class="golden"><h2>{{ h.golden_heading }}</h2><p>{{ h.golden_text }}</p></section>
+<section class="paper why">
+<h2>{{ h.why_heading }}</h2>
+<div><ul>{% for w in h.why %}
+<li><h3>{{ w.name }}</h3><p>{{ w.text }}</p></li>{% endfor %}
+</ul>
+<img src="images/tile-turn.png" alt="Turn tile"></div>
+</section>
+<section class="make">
+<h2>{{ h.make_heading }}</h2>
+<p class="big">{{ h.make_text }}</p>
+<ul class="packs">{% for p in h.packs %}
+<li><a href="{{ p.link }}"><span class="pic">{% if p.photo %}<img class="full" src="images/{{ p.photo }}" alt="{{ p.alt }}">{% else %}<img src="images/{{ p.picture }}" alt="{{ p.alt }}"><img src="images/{{ p.picture2 }}" alt="">{% endif %}</span><strong>{{ p.name }}</strong><span>{{ p.text }}</span></a></li>{% endfor %}
+</ul>
+<p class="go"><a class="btn" href="make-your-own.html">{{ h.make_button }}</a></p>
+</section>
+</main>

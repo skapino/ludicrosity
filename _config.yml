@@ -1,0 +1,8 @@
+title: Ludicrosity
+description: The ridiculous open-source path-building board game. Free to make, quick to learn, hard to take seriously.
+url: https://ludicrosity.info
+markdown: kramdown
+kramdown:
+  input: GFM
+  smart_quotes: apos,apos,quot,quot
+exclude: [README.md, tools, LICENSE.md]

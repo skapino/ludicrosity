@@ -1,0 +1,56 @@
+# The words on the home page. Change the text after each colon.
+# If a line has a colon or a quote mark inside it, keep the "quotes" around the whole line.
+
+tagline:
+  - The ridiculous
+  - open-source path-building
+  - board game
+
+definition: "Ludicrosity is the state of being ludicrous: ridiculous, absurd or laughable. Yes, it is a word."
+
+turn_heading: Your turn has three steps
+turn_intro: Build a path. Roll the dice. Obey the tile. The first player to reach 5 points wins.
+turn_steps:
+  - name: Roll and move.
+    text: Roll both dice and move forward that many spaces.
+  - name: Obey the tile.
+    text: If it moves you, obey the new tile too. When you stop, add or subtract points.
+  - name: Add a tile.
+    text: Put 1 tile from your hand at the end of any path, then draw 1 tile from the pot.
+turn_button: Read the full rules
+
+golden_heading: The Golden Rule
+golden_text: Don’t take this game too seriously. Change the rules if you want.
+
+why_heading: What makes it special
+why:
+  - name: You make it yourself
+    text: 3D print it, laser cut it or cut up a cardboard box.
+  - name: It is never the same twice
+    text: Bring your own tiles, with any effect you can dream up. No black holes allowed.
+  - name: Everyone gets a vote
+    text: Vote on confusing tiles. You can even vote tiles off the board.
+  - name: Passing Start gets you nothing
+    text: You have to land on it. This isn’t Monopoly!
+
+make_heading: Now go make some tiles
+make_text: Download a free set to 3D print, or make your own from anything flat.
+make_button: Make your own
+packs:
+  - name: Beginners Pack
+    text: The basic tiles, to get a game going.
+    picture: tile-plus.png
+    picture2: tile-go5.png
+    alt: Plus 1 and Go 5 tiles
+    link: https://makerworld.com/en/models/1676164-ludicrosity-open-source-path-building-game
+  - name: Destruction Tiles
+    text: Bombs, rockets and theft. Friendships not included.
+    picture: tile-bomb-3.png
+    picture2: tile-steal.png
+    alt: Bomb and Steal tiles
+    link: https://makerworld.com/en/models/1727212-ludicrosity-destruction-tile-set
+  - name: Storage Box
+    text: Somewhere to put it all when you lose.
+    photo: storage-box.jpg
+    alt: A blue 3D printed box with a sliding lid that says Ludicrosity
+    link: https://makerworld.com/en/models/1703563-ludicrosity-game-box

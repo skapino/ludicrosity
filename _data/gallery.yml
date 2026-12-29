@@ -1,0 +1,9 @@
+# Tiles other people have made. To add one:
+#   1. Put the picture in the images/gallery folder.
+#   2. Copy the four lines below, remove the # marks and fill them in.
+#
+# - picture: my-tile.jpg
+#   name: Name of the tile
+#   maker: Who made it
+#   text: What it does
+[]

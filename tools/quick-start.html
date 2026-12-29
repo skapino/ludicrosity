@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Ludicrosity quick start</title>
+<style>
+@page{size:11in 8.5in;margin:0}
+@font-face{font-family:'Courier Prime';src:url(../fonts/courier-prime-bold.woff2);font-weight:700}
+@font-face{font-family:Karla;src:url(../fonts/karla.woff2);font-weight:400 700}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{width:11in;height:8.5in;padding:.45in .5in .4in;font:14.5pt/1.3 Karla,sans-serif;color:#10294d;display:flex;flex-direction:column;justify-content:space-between;-webkit-print-color-adjust:exact}
+h1,h2,h3{font-family:'Courier Prime',monospace;font-weight:700;line-height:1.05;-webkit-text-stroke:.03em currentColor}
+header{display:flex;align-items:center;gap:.35in}header img{width:4.9in}
+header h1{font-size:29pt;transform:rotate(-2deg);background:#f6ce6e;padding:.12in .2in .06in;clip-path:polygon(1% 0%,28% 3%,55% 0%,79% 3%,99% 0%,100% 42%,99% 100%,66% 97%,38% 100%,12% 97%,0% 100%,1% 55%)}
+h2{font-size:22pt;margin-bottom:.06in}
+.set{border:3pt solid #10294d;padding:.17in .22in .15in}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.25in}
+li{border-top:7pt solid #17498a;padding-top:.12in}li h3{font-size:19pt;margin-bottom:.06in}
+li:nth-child(2){border-color:#196b36}li:nth-child(3){border-color:#f6ce6e}
+.pic{height:.72in;margin-bottom:.1in;display:flex;align-items:center;gap:.1in}.pic img{height:.68in}.pic svg{height:.66in}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:.08in .4in;font-size:12.5pt;line-height:1.3}
+footer{display:flex;align-items:center;gap:.3in;background:#10294d;color:#fff;padding:.15in .22in .11in}
+footer b{font:700 20pt/1.05 'Courier Prime';flex:none;color:#f6ce6e}footer span{font-size:14pt}
+</style></head><body>
+<header><img src="../images/logo.png" alt="Ludicrosity!"><h1>Quick start</h1></header>
+<section class="set"><h2>Set up</h2>
+<p>Put Start in the middle. Mix all the other tiles face down: this is the pot. Everyone draws 4 tiles, then adds 1 to the path. Put your game pieces on Start and roll. The highest roll goes first.</p></section>
+<section><h2>On your turn</h2>
+<ol>
+<li><div class="pic"><svg viewBox="0 0 190 90" role="img" aria-label="Two dice"><g fill="#fff" stroke="#10294d" stroke-width="5"><rect x="6" y="14" width="66" height="66" rx="11" transform="rotate(-9 39 47)"/><rect x="100" y="12" width="66" height="66" rx="11" transform="rotate(12 133 45)"/></g><g fill="#10294d"><g transform="rotate(-9 39 47)"><circle cx="24" cy="32" r="6"/><circle cx="54" cy="62" r="6"/><circle cx="39" cy="47" r="6"/></g><g transform="rotate(12 133 45)"><circle cx="118" cy="30" r="6"/><circle cx="148" cy="30" r="6"/><circle cx="118" cy="60" r="6"/><circle cx="148" cy="60" r="6"/></g></g></svg></div>
+<h3>1. Roll and move</h3><p>Roll both dice and move forward that many spaces.</p></li>
+<li><div class="pic"><img src="../images/tile-plus.png" alt="Plus 1 tile"></div><h3>2. Obey the tile</h3><p>If it moves you, obey the new tile too. When you stop, add or subtract points. You can’t go below zero.</p></li>
+<li><div class="pic"><img src="../images/tile-go5.png" alt="Go 5 tile"></div><h3>3. Add a tile</h3><p>Put 1 tile from your hand at the end of any path, then draw 1 from the pot.</p></li>
+</ol></section>
+<section class="more">
+<p><b>Start.</b> Stop on it for 1 point. Pass it for nothing.</p>
+<p><b>Past the end?</b> Loop back to Start and keep moving. Start counts as a space.</p>
+<p><b>Same tile as someone else?</b> Duel! Each player rolls one die, and the low roll goes back to Start for no points. Start is safe.</p>
+<p><b>Stuck between two tiles?</b> Stop where you are.</p>
+<p><b>Not sure what a tile does?</b> Vote.</p>
+<p><b>Empty pot?</b> Play the tiles in your hand, then just roll and move.</p>
+</section>
+<footer><b>First to 5 points wins.</b><span>Don’t take this game too seriously. Change the rules if you want. Full rules: ludicrosity.info</span></footer>
+</body></html>

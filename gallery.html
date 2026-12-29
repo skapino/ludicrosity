@@ -1,0 +1,24 @@
+---
+layout: page
+title: Gallery
+intro: Tiles people have made. Some of them should not exist.
+description: Ludicrosity tiles made by players.
+look: gallery
+---
+{% if site.data.gallery.size > 0 %}<ul class="wall">{% for t in site.data.gallery %}
+<li><img src="images/gallery/{{ t.picture }}" alt="{{ t.name }}"><h2>{{ t.name }}</h2><p>{{ t.text }}</p><p>Made by {{ t.maker }}</p></li>{% endfor %}
+</ul>{% else %}
+<h2>This wall needs your tiles</h2>
+<p>Nobody has sent one yet, so you could be the first. Post a picture of your tile on the <a href="https://makerworld.com/en/models/1676164-ludicrosity-open-source-path-building-game">Beginners Pack page</a> and tell us what it does.</p>
+{% endif %}
+<h2>To get you started</h2>
+<p>These seven are from the <a href="https://makerworld.com/en/models/1727212-ludicrosity-destruction-tile-set">Destruction Tiles</a> set.</p>
+<ul class="wall mini">
+<li><img src="images/tile-steal.png" alt="Steal any placed tile"></li>
+<li><img src="images/tile-trade.png" alt="Trade with any placed tile"></li>
+<li><img src="images/tile-shuffle.png" alt="Shuffle all"></li>
+<li><img src="images/tile-bomb-1.png" alt="Bomb, 1 tile on each side"></li>
+<li><img src="images/tile-bomb-3.png" alt="Bomb, 3 tiles on each side"></li>
+<li><img src="images/tile-rocket-start.png" alt="Rocket to start"></li>
+<li><img src="images/tile-rocket-end.png" alt="Rocket to end"></li>
+</ul>

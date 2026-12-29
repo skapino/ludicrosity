@@ -1,0 +1,9 @@
+# The menu at the top of every page.
+- name: Rules
+  link: rules.html
+- name: Make your own
+  link: make-your-own.html
+- name: FAQ
+  link: faq.html
+- name: Gallery
+  link: gallery.html

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<meta property="og:title" content="{{ page.title | default: site.title }}">
+<meta property="og:description" content="{{ page.description | default: site.description }}">
+<meta property="og:image" content="{{ site.url }}/images/table.jpg">
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<nav aria-label="Main">
+<a class="home" href="index.html">{% if page.layout == 'home' %}Home{% else %}<img src="images/logo.png" alt="Ludicrosity! Home" width="1424" height="259">{% endif %}</a>
+{% for m in site.data.menu %}<a href="{{ m.link }}"{% if m.link == page.name or page.path == m.link or page.url contains m.link %} aria-current="page"{% endif %}>{{ m.name }}</a>
+{% endfor %}</nav>
+{{ content }}
+<footer>
+<p>Ludicrosity © 2025 by Eric Doss is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. That means you can share it and change it, as long as you give credit, don’t sell it and share your version the same way.</p>
+</footer>
+</body>
+</html>
