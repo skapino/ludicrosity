@@ -83,7 +83,7 @@ Start is safe. There are no duels there, and any number of players can share it.
 | ![](images/tile-start.png) | Start | Everyone begins here. Stop on it for 1 point. |
 | ![](images/tile-blank.png) | Blank | Nothing. Enjoy the rest. |
 | ![](images/tile-turn.png) | Turn | Bends the path. No other action. |
-| | Split | Splits the path into two branches. |
+| | Split | Splits the path into multiple branches. |
 | ![](images/tile-plus.png) | Plus (+1) | Add 1 point. |
 | ![](images/tile-minus.png) | Minus (-1) | Lose 1 point. Act surprised. |
 | ![](images/tile-go5.png) | Go X | Move forward X spaces. |
