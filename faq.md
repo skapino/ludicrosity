@@ -35,7 +35,7 @@ I think it works best to use a tracker. It’s a pain to use pencil and paper be
 
 ## What tiles do you bring if everyone brings different ones?
 
-Bring the tiles you like, your own or someone else’s. With 2 to 4 players, you need at least 11 each. You need at least 1 Plus, 1 Minus, 1 Turn and 1 Blank per person. Bigger groups start with fewer, so check [the table](rules.html#what-you-need).
+Bring the tiles you like, your own or someone else’s. With 2 to 4 players, you need 11 each. You can bring more, but you won’t use them all in one game. You need at least 1 Plus, 1 Minus, 1 Turn and 1 Blank per person. Bigger groups start with fewer, so check [the table](rules.html#what-you-need).
 
 ## What if someone doesn’t have the right tiles?
 
