@@ -18,7 +18,7 @@ layout: base
 <ol class="steps">{% for s in h.turn_steps %}
 <li><h3>{{ s.name }}</h3><p>{{ s.text }}</p></li>{% endfor %}
 </ol>
-<div class="path"><img src="images/tile-start.png" alt="Start tile"><img src="images/tile-plus.png" alt="Plus 1 tile"><img src="images/tile-go5.png" alt="Go 5 tile"><img src="images/tile-back3.png" alt="Back 3 tile"><img src="images/tile-minus.png" alt="Minus 1 tile, with a sad face"></div>
+{% include path.svg %}
 <p class="go"><a class="btn blue" href="rules.html">{{ h.turn_button }}</a></p>
 </section>
 <section class="golden"><h2>{{ h.golden_heading }}</h2><p>{{ h.golden_text }}</p></section>
