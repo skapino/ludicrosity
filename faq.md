@@ -35,7 +35,7 @@ I think it works best to use a tracker. It’s a pain to use pencil and paper be
 
 ## What tiles do you bring if everyone brings different ones?
 
-Bring the tiles you like, your own or someone else’s. With 2 to 4 players, bring 11 each. You need at least 1 Plus, 1 Minus, 1 Turn and 1 Blank. Bigger groups bring fewer, so check [the table](rules.html#what-you-need).
+Bring the tiles you like, your own or someone else’s. With 2 to 4 players, you need at least 11 each. You need at least 1 Plus, 1 Minus, 1 Turn and 1 Blank per person. Bigger groups start with fewer, so check [the table](rules.html#what-you-need).
 
 ## What if someone doesn’t have the right tiles?
 
@@ -68,10 +68,6 @@ Keep adding a tile each turn until your hand is empty. After that, just roll and
 ## What if the tile I’m standing on gets removed?
 
 You go back to Start and get no points.
-
-## What happens if several people reach 5 points on the same turn?
-
-Not an issue, because someone hits 5 before everyone else.
 
 ## Who decides if a tile is unclear?
 

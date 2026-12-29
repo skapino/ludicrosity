@@ -25,13 +25,11 @@ golden_text: Don’t take this game too seriously. Change the rules if you want.
 why_heading: What makes it special
 why:
   - name: You make it yourself
-    text: 3D print it, laser cut it or cut up a cardboard box.
+    text: 3D print it, laser cut it, cut up a cardboard box, whatever you can find.
   - name: It is never the same twice
-    text: Bring your own tiles, with any effect you can dream up. No black holes allowed.
+    text: Bring your own tiles, with any effect you can dream up. No black holes allowed, but pretty much anything else goes.
   - name: Everyone gets a vote
     text: Vote on confusing tiles. You can even vote tiles off the board.
-  - name: Passing Start gets you nothing
-    text: You have to land on it. This isn’t Monopoly!
 
 make_heading: Now go make some tiles
 make_text: Download a free set to 3D print, or make your own from anything flat.

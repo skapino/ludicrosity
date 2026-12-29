@@ -58,7 +58,7 @@ nav .home:not(:has(img)){padding:15px 0 11px}
 .golden h2{flex:0 1 auto;font-size:clamp(34px,5vw,60px);transform:rotate(-2deg)}
 .golden p{flex:1 1 380px;margin:0;font-size:25px;line-height:1.35}
 .why>div{display:flex;flex-wrap:wrap;gap:30px 60px;align-items:center;margin-top:30px}
-.why ul{flex:2 1 460px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 44px}
+.why ul{flex:2 1 460px;display:grid;gap:28px}
 .why>div>img{flex:0 1 260px;margin:0 auto;width:260px;filter:var(--shadow);transform:rotate(6deg)}
 .make{padding:58px var(--pad) 62px}
 .packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px;margin-bottom:36px}

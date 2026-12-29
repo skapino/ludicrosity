@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Make your own
-intro: Print them, laser cut them or cut up a cardboard box.
+intro: Print them, laser cut them, or whatever works.
 description: Sizes and rules for making your own Ludicrosity tiles and game pieces.
 ---
 
