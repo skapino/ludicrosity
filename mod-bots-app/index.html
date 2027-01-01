@@ -114,6 +114,8 @@ bottom of the visible body, y goes up. To add a part, add one entry here.
   join    true: the app may add it by itself to join two sizes
   holes   where other parts plug in: {plugType:[x,y]}. toolL and toolR are the two hands
   plug    plug type of an arm, plate, topper (top) or hand tool (tool)
+  arm     arm shape, when it is not the same as the plug
+  side    true: the tool sits beside the hand, not above it
   w       icon width in mm, for very wide parts
   idea    true: a new design with no print file yet
   plates  plates in the print file
@@ -142,9 +144,10 @@ const PARTS=[
 {id:'neck',name:'2W Neck Shoulder',file:'2W Shoulder',kind:'body',bottom:'2W',top:'neck',h:12.5,size:'1H rounded, 12.5 mm',lip:2,join:true,color:'navy',plates:'3',shapes:[['box',-25,0,50,12.5,0,5,.6]]},
 {id:'armsattached',name:'2W Arms Attached',kind:'arm',bottom:'2W',top:'2W',h:8,lip:2,color:'grape',plates:'3',holes:{toolL:0,toolR:0},shapes:[['box',-37.5,.4,16,7.6,1,3.8,3.8],['box',21.5,.4,16,7.6,1,3.8,3.8],['poly',[[-37.9,1],[-37.9,8],[-34.4,8],[-33,4],[-29,4],[-27.6,8],[-24.6,8],[-24.6,1],[-27,-1],[-35.5,-1]],0],['poly',[[37.9,1],[37.9,8],[34.4,8],[33,4],[29,4],[27.6,8],[24.6,8],[24.6,1],[27,-1],[35.5,-1]],0],['box',-24,0,48,8,0,.8,.8]]},
 {id:'smallarms',name:'Small Arms',file:'Small Arm',kind:'arm',plug:'small',count:2,color:'grape',plates:'4'},
+{id:'mediumarms',name:'Medium Arms',kind:'arm',idea:1,plug:'small',arm:'medium',count:2,color:'grape'},
 {id:'strongarms',name:'Strong Arms',file:'Strong Arm',kind:'arm',plug:'strong',count:2,color:'grape',plates:'2'},
 {id:'plate',name:'Decorative Plate',kind:'front',plug:'deco',color:'olive',plates:'5',arts:['heart','gauge','spiral','lens','buttons','none'],shapes:[['box',-17,0,34,23,0]]},
-{id:'face',name:'Face Plate',file:'Face for 2W Head',kind:'front',plug:'face',color:'cream',plates:'4',arts:['smile','happy','wow','sleepy','none'],shapes:[['box',-17.4,0,34.8,19.8,0,5,5]]},
+{id:'face',name:'Face Plate',file:'Face for 2W Head',kind:'front',plug:'face',color:'cream',plates:'4',arts:['smile','happy','wow','sleepy','oneeye','teeth','goggles','none'],shapes:[['box',-17.4,0,34.8,19.8,0,5,5]]},
 {id:'onehead',name:'1W Head',kind:'head',bottom:'1W',top:'none',h:31.3,size:'2H rounded, 20 mm plus antenna',lip:2,color:'olive',plates:'2',shapes:[['box',-1.2,20,2.4,9.4,1],['dot',0,29.8,1.5,0],['poly',[[-3.8,20],[-1.2,22.6],[1.2,22.6],[3.8,20]],1],['box',-12.5,0,25,20.2,0,5,.6],['dot',0,7.6,7.4,3],['dot',0,7.6,5,0],['dot',0,7.6,3,2]]},
 {id:'twohead',name:'2W Head',kind:'head',bottom:'neck',top:'none',h:27,size:'25 mm tall',lip:6,color:'navy',plates:'3',shapes:[['box',-5,0,10,4,1],['poly',[[-25,11],[-25,18],[-19,20],[-19,9]],1],['poly',[[25,11],[25,18],[19,20],[19,9]],1],['box',-20,2,40,25,0,4,4],['dot',-8.2,16.4,5.8,2],['dot',8.4,16.4,4.3,2]]},
 {id:'facehead',name:'2W Head with Face Space',kind:'head',bottom:'2W',top:'none',h:28,size:'3H rounded, 28 mm',lip:2,color:'navy',plates:'4',holes:{face:[0,1.6],top:[0,28]},shapes:[['box',-25,0,50,28,0,5,.6],['box',-17.4,1.6,34.8,19.8,2,5,5]]},
@@ -153,13 +156,15 @@ const PARTS=[
 {id:'ball',name:'Ball Topper',kind:'extra',idea:1,plug:'top',h:15,bottom:'peg',lip:6,color:'red',shapes:[['box',-1.2,0,2.4,9,1],['dot',0,11.4,3.6,0]]},
 {id:'prop',name:'Propeller Topper',kind:'extra',idea:1,plug:'top',h:10,bottom:'peg',lip:6,color:'sky',shapes:[['box',-1.5,0,3,7,1],['path','M0 8Q-10 13 -17 9Q-10 5 0 8Z',3],['path','M0 8Q10 13 17 9Q10 5 0 8Z',3],['dot',0,8,2.2,'red']]},
 {id:'dish',name:'Dish Topper',kind:'extra',idea:1,plug:'top',h:18,bottom:'peg',lip:6,color:'sky',shapes:[['box',-1.5,0,3,7,1],['path','M-9 14Q-6 3 6 6Z',0],['tube','M-2 10L4 16',1.2],['dot',4.5,16.5,1.6,'red']]},
-{id:'ears',name:'TV Ears Topper',kind:'extra',idea:1,plug:'top',h:17,bottom:'peg',lip:6,color:'navy',shapes:[['tube','M0 2L-9 15',1.4],['tube','M0 2L9 15',1.4],['dot',-9,15,2,'red'],['dot',9,15,2,'red'],['path','M-5 0A5 4.5 0 0 0 5 0Z',1]]},
-{id:'siren',name:'Light Topper',kind:'extra',idea:1,plug:'top',h:11.5,bottom:'peg',lip:6,color:'grape',shapes:[['path','M-5.5 2V6A5.5 5.5 0 0 0 5.5 6V2Z','sun'],['box',-7,0,14,2.8,1,.6,.4],['line',-2,5,-2,9]]},
+{id:'ears',name:'TV Ears Topper',kind:'extra',idea:1,plug:'top',h:19.5,bottom:'peg',lip:6,color:'navy',shapes:[['tube','M0 2L-10.5 16.5',3.6],['tube','M0 2L10.5 16.5',3.6],['dot',-10.5,16.5,3.1,0],['dot',10.5,16.5,3.1,0],['path','M-5.6 0A5.6 5.6 0 0 0 5.6 0Z',1]]},
+{id:'siren',name:'Light Topper',kind:'extra',idea:1,plug:'top',h:23,bottom:'peg',lip:6,color:'gold',shapes:[['path','M-2.3 0L-4.3 2V7.4H4.3V2L2.3 0Z',1],['line',-4.6,3,4.6,3],['line',-4.6,4.7,4.6,4.7],['line',-4.6,6.4,4.6,6.4],['path','M-4.1 7.4V9C-4.1 11.500 -7 12.500 -7 16A7 7 0 0 0 7 16C7 12.500 4.1 11.500 4.1 9V7.4Z',0],['curve','M-4.300 16.500A4.300 4.300 0 0 0 -1.500 20']]},
 /* hand tools: the first shape is always the handle, starting at y = 0 */
 {id:'wrench',name:'Wrench',kind:'extra',idea:1,plug:'tool',h:26,color:'sky',shapes:[['box',-2.3,0,4.6,18,1,.5,1],['path','M-2 16Q-7 19 -5 26L-2 24V21H2V24L5 26Q7 19 2 16Z',3]]},
 {id:'wand',name:'Star Wand',kind:'extra',idea:1,plug:'tool',h:29,color:'grape',shapes:[['box',-2.3,0,4.6,16,1,.5,1],['path','M0 29L2.5 23.5L8.5 23L4 19L5.5 13L0 16.3L-5.5 13L-4 19L-8.5 23L-2.5 23.5Z','sun']]},
 {id:'flag',name:'Flag',kind:'extra',idea:1,plug:'tool',h:28,color:'red',shapes:[['box',-2.3,0,4.6,28,1,1.5,1],['path','M2.3 27Q9 30 18 26V15Q9 19 2.3 16Z',0]]},
-{id:'flower',name:'Flower',kind:'extra',idea:1,plug:'tool',h:28.5,color:'green',shapes:[['box',-2.3,0,4.6,16,1,.5,1],['dot',0,25,3.5,'red'],['dot',4.8,21.5,3.5,'red'],['dot',2.9,16,3.5,'red'],['dot',-2.9,16,3.5,'red'],['dot',-4.8,21.5,3.5,'red'],['dot',0,20,3,'sun']]}
+{id:'flower',name:'Flower',kind:'extra',idea:1,plug:'tool',h:28.5,color:'green',shapes:[['box',-2.3,0,4.6,16,1,.5,1],['dot',0,25,3.5,'red'],['dot',4.8,21.5,3.5,'red'],['dot',2.9,16,3.5,'red'],['dot',-2.9,16,3.5,'red'],['dot',-4.8,21.5,3.5,'red'],['dot',0,20,3,'sun']]},
+{id:'cup',name:'Coffee Cup',kind:'extra',idea:1,plug:'tool',side:1,h:16,w:52,color:'orange',shapes:[['box',-2.3,0,4.6,12,1,.5,1],['path','M-3.300 10V13Q-3.300 16 -.3 16H9V11H3.300V10Z',1],['path','M7.500 16L8.400 3.500Q8.600 2 10.200 2H20.800Q22.400 2 22.600 3.500L23.500 16Z',0],['line',8.300,5.500,22.700,5.500],['path','M7.500 16L7.700 13.800H23.300L23.500 16Z',3]]},
+{id:'hammer',name:'Hammer',kind:'extra',idea:1,plug:'tool',h:32,color:'coral',shapes:[['box',-2.3,0,4.6,25,1,.5,1],['path','M-5 24.500H3Q10 26.500 13.300 24.300L14.500 25.300Q12 31.500 7 32H-5Z',0],['box',-11,23,7.500,9,0,1.300,1.300]]}
 ];
 const COLORS={coral:['Coral','#ff7a72'],red:['Red','#e8432e'],orange:['Orange','#ff8a3c'],gold:['Gold','#f5b42a'],olive:['Olive','#8b9a4b'],green:['Green','#35a86b'],sky:['Sky blue','#4db8e8'],navy:['Navy','#3451b8'],grape:['Purple','#a24bb0'],cream:['Cream','#ffe3b0'],white:['White','#fdfdfd'],grey:['Grey','#9aa6b8']};
 const UNIT=8,tallness=p=>p.size||(p.h?(p.h%UNIT?`${p.h} mm`:`${p.h/UNIT}H, ${p.h} mm`)+' tall':'');
@@ -169,12 +174,15 @@ smile:'<path class="o" d="M-7 12.500v1.800M7 12.500v1.800M-3.500 7.500q3.500-3 7
 happy:'<path class="o" d="M-9 12q2 3.500 4 0M5 12q2 3.500 4 0"/><path class="ink" d="M-5 8.500h10q-1-5.500-5-5.500t-5 5.500z"/>',
 wow:'<circle class="ink" cx="-7" cy="12.500" r="2"/><circle class="ink" cx="7" cy="12.500" r="2"/><circle class="ink" cy="6" r="2.300"/>',
 sleepy:'<path class="o" d="M-9 12.500q2-2.500 4 0M5 12.500q2-2.500 4 0M-2 6.500h4"/>',none:'',
+oneeye:'<circle class="o" cy="11.500" r="5.600"/><circle class="ink" cy="11.500" r="2.700"/><path class="o" d="M-3.400 3.500q3.400-2 6.800 0"/>',
+teeth:'<circle class="ink" cx="-7" cy="14.500" r="2"/><circle class="ink" cx="7" cy="14.500" r="2"/><path class="o" d="M-7.500 3.300H7.500Q9 3.300 9 4.800V7.800Q9 9.300 7.500 9.300H-7.500Q-9 9.300 -9 7.800V4.800Q-9 3.300 -7.500 3.300ZM-4.500 3.300v6M0 3.300v6M4.500 3.300v6"/>',
+goggles:'<circle class="o" cx="-6.600" cy="12.500" r="4.500"/><circle class="o" cx="6.600" cy="12.500" r="4.500"/><circle class="ink" cx="-6.600" cy="12.500" r="1.800"/><circle class="ink" cx="6.600" cy="12.500" r="1.800"/><path class="o" d="M-16.700 12.500h5.600M-2.100 12.500h4.200M11.100 12.500h5.600M-3.600 5.500q3.600-3.400 7.200 0"/>',
 gauge:'<path class="tcream" d="M-11 6A11 11 0 0 0 11 6Z"/><path class="o" d="M-11 6A11 11 0 0 0 11 6ZM0 6L5.500 12.500M-8.500 8l1.600.7M0 15.500v-1.700M8.500 8l-1.600.7"/>',
 spiral:'<path class="o" style="stroke-width:1.500" d="M0 11.500a1.500 1.500 0 0 1 3 0a3.500 3.500 0 0 1-7 0a5.500 5.500 0 0 1 11 0a7.500 7.500 0 0 1-15 0"/>',
 lens:'<circle class="tcream" cy="11.500" r="8.500"/><circle class="o" cy="11.500" r="8.500"/><circle class="t1" cy="11.500" r="5.200"/><circle class="o" cy="11.500" r="5.200"/><circle class="ink" cy="11.500" r="2.500"/>',
 buttons:[-9,0,9].map((x,i)=>[7,16].map((y,j)=>`<circle class="t${['red','sun','cream'][(i+j)%3]}" cx="${x}" cy="${y}" r="2.700"/><circle class="o" cx="${x}" cy="${y}" r="2.700"/>`).join('')).join('')};
 /* names shown for each design. NEWART has no print file yet */
-const ARTNAME={heart:'Heart',gauge:'Gauge',spiral:'Spiral',lens:'Lens',buttons:'Buttons',smile:'Smile',happy:'Happy',wow:'Wow',sleepy:'Sleepy',none:'Plain'},NEWART=['gauge','spiral','lens','buttons'];
+const ARTNAME={heart:'Heart',gauge:'Gauge',spiral:'Spiral',lens:'Lens',buttons:'Buttons',smile:'Smile',happy:'Happy',wow:'Wow',sleepy:'Sleepy',oneeye:'One eye',teeth:'Teeth',goggles:'Goggles',none:'Plain'},NEWART=['gauge','spiral','lens','buttons','oneeye','teeth','goggles'];
 const POSES=[0,100,145,-40];
 const $=i=>document.getElementById(i),P=Object.fromEntries(PARTS.map(p=>[p.id,p])),rnd=a=>a[Math.floor(Math.random()*a.length)],copy=x=>JSON.parse(JSON.stringify(x));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -185,38 +193,42 @@ const box=(x,y,w,h,t=0,a=0,b=0)=>{a=Math.min(a,h/2,w/2);b=Math.min(b,h/2,w/2);co
  return`<path class="t${t}" d="${d}"/>`+(t<1&&w>9?`<path class="t1" d="${rr(x+w-s,y,s,h,0,a,b,0)}"/><path class="t3" d="${rr(x+Math.max(1.6,a*.6),y+h-3-a*.15,w*.42,1.400,.7,.7,.7,.7)}"/>`:'')+`<path class="o" d="${d}"/>`};
 const draw=s=>s.map(([k,...a])=>k=='box'?box(...a):k=='slot'?`<path class="t${a[4]}" d="M${a[0]} ${a[1]}h${a[2]}v${a[3]}h${-a[2]}z"/>`:k=='dot'?`<circle class="t${a[3]}" cx="${a[0]}" cy="${a[1]}" r="${a[2]}"/>${a[2]>1?`<circle class="o" cx="${a[0]}" cy="${a[1]}" r="${a[2]}"/>`:''}`:k=='path'?`<path class="t${a[1]}" d="${a[0]}"/><path class="o" d="${a[0]}"/>`:k=='curve'?`<path class="o" d="${a[0]}"/>`:k=='tube'?`<path d="${a[0]}" fill="none" stroke="#14285e" stroke-width="${a[1]+1.8}" stroke-linecap="round"/><path d="${a[0]}" fill="none" stroke="var(--c)" stroke-width="${a[1]}" stroke-linecap="round"/>`:k=='line'?`<path class="o thin" d="M${a[0]} ${a[1]}L${a[2]} ${a[3]}"/>`:`<path class="t${a[1]}" d="M${a[0].join('L')}Z"/>${a[1]==1&&a[0].length>5?'':`<path class="o" d="M${a[0].join('L')}Z"/>`}`).join('');
 /* Arms turn on their peg, as the real ones do. Points are [forward, up] from the peg. */
-const ARM={small:{e:[0,-14.4],h:[20,-4.7],r:4.6},strong:{e:[0,-23.4],h:[25.7,-25.3],r:7.5}};
+const ARM={small:{e:[0,-14.4],h:[20,-4.7],r:4.6},medium:{e:[0,-14],h:[20,-14],r:4.8},strong:{e:[0,-23.4],h:[25.7,-25.3],r:7.5}};
 const turn=([f,z],t)=>{t*=Math.PI/180;return[f*Math.cos(t)-z*Math.sin(t),f*Math.sin(t)+z*Math.cos(t)]};
 const low=(k,t)=>Math.min(turn(ARM[k].e,t)[1],turn(ARM[k].h,t)[1])-ARM[k].r;
 const lift=(k,t,y)=>{for(let i=0;i<36&&low(k,t)+y<0;i++)t+=5;return t};
 function arm(k,t){const A=ARM[k],e=turn(A.e,t),h=turn(A.h,t),c=Math.abs(Math.cos(t*Math.PI/180)),s=Math.abs(Math.sin(t*Math.PI/180)),bar=(x,w,a,b,p)=>box(x,Math.min(a,b)-p,w,Math.abs(a-b)+2*p,1,1,1);let l;
  if(k=='small')l=[[e[0]/2,bar(.8,3.8,0,e[1],1.5)],[(e[0]+h[0])/2,bar(.8,3.8,e[1],h[1],1.5)],[0,box(0,-4.4,5.4,8.8,0,2,2)],[e[0],box(.2,e[1]-3.700,5,7.400,0,2,2)],[h[0]+1,box(0,h[1]-4.6,5.4,9.2,0,2.200,2.200)+`<path class="o thin" d="M1.300 ${h[1]}h2.800"/>`]];
+ else if(k=='medium'){const q=4.5*(c+s);l=[[e[0]/2,bar(1.500,7,0,e[1],1.500)],[(e[0]+h[0])/2,bar(1.500,7,e[1],h[1],3.200)],[0,box(0,-4.8,8.500,9.600,0,2,2)],[e[0],box(1,e[1]-4.8,7.500,9.600,0,2,2)],[h[0]+1,box(0,h[1]-q,8.500,2*q,0,2,2)]]}
  else{const n=turn([0,9.7],t),H=c*8.7+s*7.500,q=c*5+s*7;l=[[n[0]-1,box(3.300,n[1]-3.2,7.200,6.400,1,3,3)],[e[0]/2,bar(1,12.500,0,e[1],2)],[(e[0]+h[0])/2,bar(.8,9.500,e[1],h[1],4)],[0,box(0,-H+turn([0,1],t)[1],14,2*H,0,2.500,2.500)],[e[0],box(-1.500,e[1]-7.500,15.500,15,0,2,2)],[h[0]+1,box(-1.500,h[1]-q,14,2*q,0,4,4)]]}
  return l.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')}
 const arms=(k,x,y,a,b)=>`<g transform="translate(${x} ${y})">${arm(k,b)}</g><g transform="translate(${-x} ${y}) scale(-1 1)">${arm(k,a)}</g>`;
 const col=c=>`style="--c:${(COLORS[c]||COLORS.grey)[1]}"`;
-const plugSvg=(g,p,xy,y,off=0)=>p.kind=='arm'?arms(p.plug,...xy,lift(p.plug,(g.a??POSES[g.pose||0])+off,y+xy[1]),lift(p.plug,(g.b??POSES[g.pose||0])-off,y+xy[1])):`<g transform="translate(${xy})">${draw(p.shapes)}${ART[g.art]||''}</g>`;
-/* A hand tool on item i. The hand hole in Strong Arms and 2W Arms Attached runs up and down, so tools stand up.
+const armType=p=>p.arm||p.plug;
+const plugSvg=(g,p,xy,y,off=0)=>p.kind=='arm'?arms(armType(p),...xy,lift(armType(p),(g.a??POSES[g.pose||0])+off,y+xy[1]),lift(armType(p),(g.b??POSES[g.pose||0])-off,y+xy[1])):`<g transform="translate(${xy})">${draw(p.shapes)}${ART[g.art]||''}</g>`;
+/* A hand tool on item i. The hand hole in Medium Arms, Strong Arms and 2W Arms Attached runs up and down, so tools stand up.
    In Small Arms it runs left to right, so tools point out to the side. */
 const armOf=i=>i.plugs?.small?'small':i.plugs?.strong?'strong':null;
 function toolSvg(i,k,p,Y,off){const R=k.endsWith('R'),d=R?1:-1,put=(x,y,m,c)=>`<g transform="translate(${d*x} ${y}) scale(${d} 1) ${m}">${draw([['box',-2.3,c,4.6,p.shapes[0][4]-c,1,.5,.3],...p.shapes.slice(1)])}</g>`;
  if(P[i.id].kind=='arm')return put(31.25,-2,'',5);
- const a=armOf(i),g=i.plugs[a],[x,y]=P[i.id].holes[a],t=lift(a,(g[R?'b':'a']??POSES[g.pose||0])+(R?-off:off),Y+y),h=y+turn(ARM[a].h,t)[1];
- if(a=='small')return put(x+1,h,'rotate(-90)',4.8);
+ const a=armOf(i),g=i.plugs[a],m=armType(P[g.id]),[x,y]=P[i.id].holes[a],t=lift(m,(g[R?'b':'a']??POSES[g.pose||0])+(R?-off:off),Y+y),h=y+turn(ARM[m].h,t)[1];
+ if(m=='small')return put(x+1,h,'rotate(-90)'+(p.side?' scale(-1 1)':''),4.8);
  /* always drawn upright so it stays in view, even when a raised arm would tip it to the front */
- const c=Math.abs(Math.cos(t*Math.PI/180));return put(x+5.5,h-5,'',10+(1-c)*2)}
+ const c=Math.abs(Math.cos(t*Math.PI/180)),s=Math.abs(Math.sin(t*Math.PI/180));if(m=='medium')return put(x+4.25,h-5.5,'',5.5+4.5*(c+s));return put(x+5.5,h-5,'',10+(1-c)*2)}
 /* side view of one arm, for the parts tray */
-function sideArm(k){const A=ARM[k],w=k=='small'?4.5:11,d=`M0 0L${A.e}L${A.h}`,j=(p,r,t)=>`<circle class="t${t}" cx="${p[0]}" cy="${p[1]}" r="${r}"/><circle class="o" cx="${p[0]}" cy="${p[1]}" r="${r}"/>`;
- return`<g transform="translate(-10 ${k=='small'?20:33})"><path d="${d}" fill="none" stroke="#14285e" stroke-width="${w+1.8}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="var(--c)" stroke-width="${w}" stroke-linejoin="round"/>${k=='small'?j([0,0],4.6,0)+j(A.e,4,0)+j(A.h,4.6,0)+j(A.h,2.3,2):box(-3,8,6,5,1,3,0)+box(-7,-7.8,14,17.5,0,2.5,2.5)+j(A.e,8.2,0)+j(A.e,5.2,1)+box(A.h[0]-7,A.h[1]-5,14,10,0,4,4)}</g>`}
+function sideArm(k){const A=ARM[k],w=k=='small'?4.5:k=='medium'?6.500:11,d=`M0 0L${A.e}L${A.h}`,j=(p,r,t)=>`<circle class="t${t}" cx="${p[0]}" cy="${p[1]}" r="${r}"/><circle class="o" cx="${p[0]}" cy="${p[1]}" r="${r}"/>`;
+ return`<g transform="translate(-10 ${k=='strong'?33:20})"><path d="${d}" fill="none" stroke="#14285e" stroke-width="${w+1.8}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="var(--c)" stroke-width="${w}" stroke-linejoin="round"/>${k=='small'?j([0,0],4.6,0)+j(A.e,4,0)+j(A.h,4.6,0)+j(A.h,2.3,2):k=='medium'?j([0,0],4.8,0)+j(A.e,4.8,0)+box(A.h[0]-4.5,A.h[1]-4.5,9,9,0,1.500,1.500):box(-3,8,6,5,1,3,0)+box(-7,-7.8,14,17.5,0,2.5,2.5)+j(A.e,8.2,0)+j(A.e,5.2,1)+box(A.h[0]-7,A.h[1]-5,14,10,0,4,4)}</g>`}
 /* one part alone, with its lip showing */
-const cardShapes=(p,art)=>p.shapes?(p.lip?box(-LIP[p.bottom]/2,-p.lip,LIP[p.bottom],p.lip+1,2):'')+draw(p.shapes)+(p.arts?ART[art||p.arts[0]]:''):sideArm(p.plug);
+const cardShapes=(p,art)=>p.shapes?(p.lip?box(-LIP[p.bottom]/2,-p.lip,LIP[p.bottom],p.lip+1,2):'')+draw(p.shapes)+(p.arts?ART[art||p.arts[0]]:''):sideArm(armType(p));
 const icon=(p,c,art)=>{const H=p.h||(p.plug=='strong'?52:p.plug=='small'?36:23),l=p.lip||0,w=p.w||(p.kind=='extra'?46:art?40:78),h=Math.max(H+l+4,p.kind=='extra'||art?24:36),b=p.plug=='strong'?0:-l-2;return`<svg viewBox="${-w/2} ${-b-h-(p.plug=='strong'?4:0)} ${w} ${h+(p.plug=='strong'?6:0)}" aria-hidden="true"><g transform="scale(1 -1)" ${col(c)}>${cardShapes(p,art)}</g></svg>`};
 const height=l=>l.reduce((n,i)=>n+P[i.id].h+(i.plugs?.top?P[i.plugs.top.id].h:0),0);
 /* drawing width: wider when a hand holds a tool */
-const span=l=>Math.max(100,...l.map(i=>i.plugs?.toolL||i.plugs?.toolR?(i.plugs.small?118:112):0));
-function robot(l,live){let y=0;return l.map(i=>{const p=P[i.id],Y=y;y+=p.h;
- const plugs=Object.entries(i.plugs||{}).map(([k,g])=>`<g class="plug" ${live?`data-uid="${i.uid}" data-plug="${k}" tabindex="0" role="button" aria-label="${P[g.id].name}"`:''} ${col(g.color)}>${P[g.id].plug=='tool'?toolSvg(i,k,P[g.id],Y,live?swing:0):plugSvg(g,P[g.id],p.holes[k],Y,live?swing:0)}</g>`).join('');
- return`<g transform="translate(0 ${Y})"><g class="part${live&&fresh.has(i.uid)?' new':''}"><g ${live?`data-uid="${i.uid}" tabindex="0" role="button" aria-label="${p.name}"`:''} ${col(i.color)}>${draw(p.shapes)}</g>${plugs}</g></g>`}).join('')}
+const span=l=>Math.max(100,...l.map(i=>i.plugs?.toolL||i.plugs?.toolR?(i.plugs.toolL?.id=='cup'||i.plugs.toolR?.id=='cup'?124:i.plugs.small?118:112):0));
+/* hands reach out in front, so hand tools are drawn last, over the other parts */
+function robot(l,live){let y=0,tools='';return l.map(i=>{const p=P[i.id],Y=y;y+=p.h;
+ const one=([k,g])=>`<g class="plug" ${live?`data-uid="${i.uid}" data-plug="${k}" tabindex="0" role="button" aria-label="${P[g.id].name}"`:''} ${col(g.color)}>${P[g.id].plug=='tool'?toolSvg(i,k,P[g.id],Y,live?swing:0):plugSvg(g,P[g.id],p.holes[k],Y,live?swing:0)}</g>`,is=live&&fresh.has(i.uid)?' new':'',all=Object.entries(i.plugs||{}),hand=([k])=>plugType(k)=='tool',plugs=all.filter(e=>!hand(e)).map(one).join('');
+ if(all.some(hand))tools+=`<g transform="translate(0 ${Y})"><g class="part${is}">${all.filter(hand).map(one).join('')}</g></g>`;
+ return`<g transform="translate(0 ${Y})"><g class="part${is}"><g ${live?`data-uid="${i.uid}" tabindex="0" role="button" aria-label="${p.name}"`:''} ${col(i.color)}>${draw(p.shapes)}</g>${plugs}</g></g>`}).join('')+tools}
 const thumb=l=>{const h=Math.max(height(l)+8,70),w=span(l)-8;return`<svg viewBox="${-w/2} ${-h+2} ${w} ${h}" aria-hidden="true"><g transform="scale(1 -1)">${robot(l)}</g></svg>`};
 
 /* ---------- which parts fit ---------- */
@@ -235,10 +247,10 @@ function commit(l,pick,msg){const f=fit(l);if(!f)return say('Those parts do not 
 const plugType=k=>k.replace(/[LR]$/,'');
 const slots=i=>Object.keys(P[i.id].holes||{}).filter(k=>plugType(k)!='tool'||P[i.id].kind=='arm'||armOf(i));
 const plugged=p=>({id:p.id,color:p.color,...(p.arts?{art:p.arts[0]}:p.kind=='arm'?{pose:0}:{})});
-function plugIn(id){const p=P[id];let l=copy(bot),msg;const find=()=>{const all=l.flatMap(i=>slots(i).filter(k=>plugType(k)==p.plug).map(k=>({i,k})));return all.filter(o=>!o.i.plugs?.[o.k]).at(-1)||(p.kind!='arm'&&(all.find(o=>sel&&o.i.uid==sel.uid&&o.k==sel.plug)||all.at(-1)))};
+function plugIn(id){const p=P[id];let l=copy(bot),msg;const find=()=>{const all=l.flatMap(i=>slots(i).filter(k=>plugType(k)==p.plug).map(k=>({i,k})));return all.filter(o=>!o.i.plugs?.[o.k]).at(-1)||(p.kind=='arm'?all.filter(o=>o.i.plugs[o.k].id!=p.id).at(-1):all.find(o=>sel&&o.i.uid==sel.uid&&o.k==sel.plug)||all.at(-1))};
  let o=find();
  if(!o){let h;const bare=p.plug=='tool'&&l.find(i=>P[i.id].holes?.small||P[i.id].holes?.strong);
-  if(bare){const a=PARTS.find(q=>q.kind=='arm'&&q.plug&&P[bare.id].holes[q.plug]);bare.plugs={...bare.plugs,[a.plug]:plugged(a)};msg=`Added ${a.name} to hold it.`}
+  if(bare){const a=PARTS.filter(q=>q.kind=='arm'&&q.plug&&P[bare.id].holes[q.plug]).at(-1);bare.plugs={...bare.plugs,[a.plug]:plugged(a)};msg=`Added ${a.name} to hold it.`}
   else if(p.plug=='top'){const under=l.filter(i=>!i.auto&&kindOf(i)!='head').at(-1),had=l.some(i=>kindOf(i)=='head');h=make(under&&P[under.id].top=='1W'?'dome':'facehead');if(h.id=='facehead')h.plugs={face:plugged(P.face)};msg=had?`Changed the head to ${P[h.id].name}. It has a hole on top.`:`Added ${P[h.id].name} to hold it.`}
   else{h=make(p.plug=='tool'?'armsattached':PARTS.find(q=>q.holes?.[p.plug]).id);msg=`Added ${P[h.id].name} to hold it.`}
   if(h)l=place(l,h);o=find()}
