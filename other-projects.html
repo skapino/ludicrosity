@@ -1,0 +1,10 @@
+---
+layout: page
+title: Other projects
+intro: More things to make that are not Ludicrosity.
+description: Other projects from the maker of Ludicrosity.
+look: projects
+---
+<ul class="packs">{% for p in site.data.projects %}
+<li><a href="{{ p.link }}"><span class="pic"><img class="full" src="images/{{ p.picture }}" alt="{{ p.alt }}"></span><strong>{{ p.name }}</strong><span>{{ p.text }}</span></a></li>{% endfor %}
+</ul>

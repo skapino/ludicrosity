@@ -103,6 +103,8 @@ td{border-bottom:2px dashed #b9c6d8;padding:11px 14px;vertical-align:middle}
 .wall li{margin:0}.wall img{display:block;width:100%}
 .wall.mini li{background:var(--gold);padding:26px 18px;transform:rotate(-1deg);clip-path:var(--cut)}
 .wall.mini li:nth-child(even){background:var(--blue);transform:rotate(1deg)}.wall.mini li:nth-child(3n){background:var(--green)}
+.projects .packs{max-width:62rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-block:12px}
+.projects .packs a{border:3px solid var(--ink)}
 .robots{padding-top:28px}
 .robots .bots-app{display:block;width:100%;max-width:1200px;height:max(540px,82vh);border:3px solid var(--ink);background:#17a6a6}
 .robots .go{max-width:1200px;margin-top:20px}

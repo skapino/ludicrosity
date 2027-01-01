@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <nav aria-label="Main">
 <a class="home" href="index.html">{% if page.layout == 'home' %}Home{% else %}<img src="images/logo.png" alt="Ludicrosity! Home" width="1424" height="259">{% endif %}</a>
-{% for m in site.data.menu %}<a href="{{ m.link }}"{% if m.link == page.name or page.path == m.link or page.url contains m.link %} aria-current="page"{% endif %}>{{ m.name }}</a>
+{% for m in site.data.menu %}<a href="{{ m.link }}"{% if m.link == page.name or page.path == m.link or page.url contains m.link %} aria-current="page"{% elsif page.parent == m.link %} aria-current="true"{% endif %}>{{ m.name }}</a>
 {% endfor %}</nav>
 {{ content }}
 <footer>

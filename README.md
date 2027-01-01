@@ -13,6 +13,7 @@ Open a file on GitHub, click the pencil, change the text, then click **Commit ch
 | Make your own | `make-your-own.md` |
 | Questions | `faq.md` |
 | Gallery pictures | `_data/gallery.yml` and the `images/gallery` folder |
+| Other projects | `_data/projects.yml` and the `images` folder |
 | Mod Bots page | `mod-bots.html` (the robot builder itself is `mod-bots-app/index.html`) |
 | Menu | `_data/menu.yml` |
 | Colors | the top of `style.css` |
