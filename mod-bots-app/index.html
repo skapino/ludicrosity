@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Mod Bots builder</title>
+<meta name="claude:search" content="A robot building toy for Mod Bots, a set of 3D-printable modular robot parts. Tap or drag bases, bodies, arms, heads, toppers and hand tools to build a robot, change part colors, faces and front plates, pose the arms, save robots and see which parts to print. Cartoon parts with navy outlines on a teal retro space-age scene. Also: robot maker, mix and match character creator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Righteous&display=swap">
+<style>
+:root{--ink:#14285e;--cream:#fff4d9;--sun:#ffc93c;--red:#e8432e;--teal:#17a6a6;--line:#e9d6a8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--teal);color:var(--ink);font:700 16px/1.35 Nunito,"Trebuchet MS",sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Righteous,"Trebuchet MS",sans-serif;font-weight:400;margin:0;line-height:1.05}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:3px solid var(--ink);border-radius:14px;background:#fff;padding:4px 13px;box-shadow:0 3px 0 var(--ink);touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:none}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+.sun{background:var(--sun)}.hot{background:var(--red);color:#fff}
+#app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,36vw,430px)}
+#stage{position:relative;overflow:hidden;display:flex;flex-direction:column}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+header{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px 0}
+h1{font-size:clamp(28px,4vw,44px);color:#fff;text-shadow:0 3px 0 var(--ink);margin-right:auto;padding-right:8px}
+#bot{position:relative;z-index:1;flex:1;min-height:0;width:100%;touch-action:none;display:block}
+#foot{position:absolute;z-index:2;left:16px;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+#size{background:var(--ink);color:#fff;border-radius:99px;padding:8px 14px}
+#say{position:absolute;z-index:3;left:50%;bottom:72px;transform:translateX(-50%);background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 14px;width:max-content;max-width:calc(100% - 32px);text-align:center}
+#say:empty{display:none}
+#side{background:var(--cream);border-left:4px solid var(--ink);display:flex;flex-direction:column;min-height:0}
+#tabs{display:flex;gap:5px;padding:12px 12px 8px}
+#tabs button{flex:1 1 auto;padding:4px 1px;font-size:15px}
+.card{position:relative}.card i{position:absolute;top:-9px;right:8px;background:var(--red);color:#fff;border-radius:99px;padding:1px 8px;font-style:normal;font-size:13px}
+.pick{width:66px;height:50px;padding:2px}.pick svg{display:block;width:100%;height:100%}.pick[aria-pressed=true]{background:var(--sun)}
+#tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+#tray{flex:1;min-height:0;overflow:auto;padding:10px 12px 20px;display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:12px;align-content:start}
+.card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;line-height:1.15;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card svg{width:100%;height:92px;flex:none;pointer-events:none}
+.card small{font-size:13px}.card span{min-height:2.3em;display:grid;place-items:center;font-size:15px}
+#edit{padding:12px;border-bottom:4px solid var(--ink);background:#ffe49a;overflow:auto;flex:none}
+#edit h2{font-size:22px;flex:1}
+#edit p{margin:4px 0 8px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row+.row{margin-top:10px}
+.dab{width:44px;height:44px;padding:0;border-radius:50%}
+.dab[aria-pressed=true]{outline:4px solid #fff;outline-offset:-7px}
+dialog{border:4px solid var(--ink);border-radius:22px;background:var(--cream);color:inherit;width:min(620px,calc(100% - 24px));max-height:88%;padding:18px;overflow:auto}
+dialog::backdrop{background:#14285e99}
+dialog h2{font-size:30px;flex:1}dialog h3{font-size:20px;margin:18px 0 8px}
+.bots{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.bots div{display:flex;flex-direction:column;gap:6px}
+.bots .card{width:100%}.bots .card svg{height:130px}
+.bots .card span{overflow-wrap:anywhere}
+input{flex:1 1 160px;min-height:44px;border:3px solid var(--ink);border-radius:14px;padding:4px 12px;background:#fff}
+#print{list-style:none;margin:12px 0;padding:0}
+#print li{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:2px solid var(--line)}
+#print svg{width:54px;height:46px}#print small{display:block;font-size:14px}
+.part{cursor:grab}.part:focus,.part :focus,.plug:focus{outline:none}
+.t0{fill:var(--c)}.t1{fill:color-mix(in srgb,var(--c),#0b1b4a 24%)}.t2{fill:color-mix(in srgb,var(--c),#0b1b4a 52%)}.t3{fill:color-mix(in srgb,var(--c),#fff 48%)}.ink{fill:#14285e}.red,.tred{fill:#e8432e}.tsun{fill:#ffd95a}.tcream{fill:#fff4d9}
+.o{fill:none;stroke:#14285e;stroke-width:.9;stroke-linejoin:round;stroke-linecap:round}
+.thin{stroke-width:.55}
+.sel{fill:none;stroke:#fff;stroke-width:3.4;stroke-linejoin:round}
+.part:focus-visible .o,.plug:focus-visible .o{stroke:#e8432e}
+.ghost{position:fixed;z-index:9;pointer-events:none;width:150px;height:120px;transform:translate(-50%,-60%)}
+@keyframes drop{0%{transform:translateY(26px)}60%{transform:translateY(0)}78%{transform:translateY(3px)}100%{transform:none}}
+.new{animation:drop .42s ease-in}
+@media(prefers-reduced-motion:reduce){.new{animation:none}}
+@media(max-width:660px){
+ #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ #side{border-left:0;border-top:4px solid var(--ink);max-height:52vh}
+ header{padding:10px 12px 0;gap:6px}h1{font-size:26px;width:100%}
+ header button{padding:4px 10px;font-size:15px;flex:1 1 auto}
+ #tray{display:flex;overflow-x:auto;overflow-y:hidden;padding-bottom:14px;gap:10px}
+ .card{touch-action:pan-x}#tray .card{flex:0 0 112px}#tray .card svg{height:68px}
+ #edit{border:0}.editing #tabs,.editing #tray{display:none}
+ #foot{left:12px;right:12px;bottom:10px}#say{bottom:62px}
+}
+</style></head><body>
+<div id="app">
+<main id="stage">
+<svg id="sky" viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#0f8f9c"/><stop offset="1" stop-color="#8fe3cf"/></linearGradient><clipPath id="pc"><circle cx="640" cy="235" r="72"/></clipPath></defs>
+<path fill="url(#g)" d="M0 0h800v900H0z"/>
+<g clip-path="url(#pc)"><circle cx="640" cy="235" r="72" fill="#ff8a3c"/><path d="M560 200q80 40 170-10v26q-90 46-170 12z" fill="#ffc93c"/><circle cx="668" cy="250" r="78" fill="none" stroke="#d95a26" stroke-width="22" opacity=".55"/></g>
+<path d="M556 262c-40 26-44 44-10 42 52-3 150-50 186-84 24-23 6-32-24-24" fill="none" stroke="#fff4d9" stroke-width="10" stroke-linecap="round"/>
+<g id="stars" stroke="#fff4d9" stroke-width="4" stroke-linecap="round"></g>
+<g fill="#5cc7bd"><path d="M60 740h90l-22-250q-23-30-46 0z"/><ellipse cx="105" cy="480" rx="92" ry="20"/><path d="M50 474q55-70 110 0z"/><path d="M103 420h4v-70h-4z"/><circle cx="105" cy="346" r="9"/><path d="M650 740h70l-18-190h-34z"/><ellipse cx="685" cy="548" rx="70" ry="16"/><path d="M642 544q43-52 86 0z"/></g>
+<g fill="#36afa9"><path d="M180 760q0-150 110-150t110 150z"/><path d="M470 760V600q45-50 90 0v160z"/><path d="M-20 760q10-90 90-90t90 90zM560 760q0-100 120-100t130 100z"/></g>
+<g fill="#ffe49a"><circle cx="240" cy="700" r="11"/><circle cx="290" cy="690" r="11"/><circle cx="340" cy="700" r="11"/><path d="M496 630h38v12h-38zM496 660h38v12h-38zM496 690h38v12h-38z"/></g>
+<path d="M0 750q400-60 800 0v150H0z" fill="#ffc93c"/><path d="M0 800q400-60 800 0v100H0z" fill="#f7a934"/>
+</svg>
+<header><h1>Mod Bots</h1><button id="undo">Undo</button><button id="redo">Redo</button><button id="rand" class="hot">Surprise me</button><button id="mine" class="sun">My robots</button></header>
+<svg id="bot" role="group" aria-label="Your robot"></svg>
+<div id="say" role="status"></div>
+<div id="foot"><span id="size"></span><span class="row"><button id="wave">Wave</button><button id="list">Parts list</button></span></div>
+</main>
+<section id="side" aria-label="Parts"><div id="edit" hidden></div><div id="tabs"></div><div id="tray"></div></section>
+</div>
+<dialog id="dBots" aria-label="My robots"><div class="row"><h2>My robots</h2><button data-close>Close</button></div>
+<h3>Save this robot</h3><form id="saveForm" class="row"><input id="botName" maxlength="24" aria-label="Robot name" placeholder="Robot name" autocomplete="off"><button class="sun">Save</button></form>
+<h3>Saved</h3><p id="none">No saved robots yet.</p><div class="bots" id="saved"></div><h3>Starter robots</h3><div class="bots" id="starters"></div></dialog>
+<dialog id="dList" aria-label="Parts list"><div class="row"><h2>Parts to print</h2><button data-close>Close</button></div><ul id="print"></ul><p>Plate numbers are the plates in the Mod Bots print file. New ideas are drawings for now and cannot be printed yet.</p></dialog>
+<script>
+{
+/* ---------- PART DATA ----------
+All sizes are mm, measured from the Mod Bots 3MF. x = 0 is the middle, y = 0 is the
+bottom of the visible body, y goes up. To add a part, add one entry here.
+  kind    base | body | arm | front | head | extra (toppers and hand tools)
+  bottom  joint underneath: 2W, 1W, neck, or none
+  top     joint on top:     2W, 1W, neck, or none
+  h       height the part adds to the robot (the hidden lip is not counted). 1H = 8 mm, 2H = 16 mm
+  size    size label, when it is not just h. A rounded top adds 4 mm above the H height
+  lip     depth of the hidden lip or peg. The standard lip is 2 mm
+  join    true: the app may add it by itself to join two sizes
+  holes   where other parts plug in: {plugType:[x,y]}. toolL and toolR are the two hands
+  plug    plug type of an arm, plate, topper (top) or hand tool (tool)
+  w       icon width in mm, for very wide parts
+  idea    true: a new design with no print file yet
+  plates  plates in the print file
+  shapes  drawing: ['box',x,y,w,h,tone,topRadius,bottomRadius] ['dot',x,y,r,tone]
+          ['poly',[[x,y]...],tone] ['line',x1,y1,x2,y2] ['slot',x,y,w,h,tone]
+          ['path',svgPath,tone] ['tube',svgPath,width] ['curve',svgPath] (outline only)
+  tone    0 base color, 1 shade, 2 dark, 3 light, or 'red' 'sun' 'cream' */
+const PARTS=[
+{id:'legs',name:'2W Legs',kind:'base',bottom:'none',top:'2W',h:20,color:'navy',plates:'4',shapes:[['box',-15,4,10,12,1],['box',5,4,10,12,1],['box',-17.5,0,15,5,0,2,.6],['box',2.5,0,15,5,0,2,.6],['box',-25,15,50,5,0,.6,3]]},
+{id:'treads',name:'2W Treads',kind:'base',bottom:'none',top:'2W',h:12.9,color:'gold',plates:'3',shapes:[['box',-25,4.7,50,8.2,0,.6,5],['box',-17.6,0,35.2,9.8,1,2.5,2.5],['line',-17,2.6,17,2.6],['line',-17,5,17,5],['line',-17,7.4,17,7.4]]},
+{id:'stronglegs',name:'1W Strong Legs',kind:'base',bottom:'none',top:'1W',h:47,color:'coral',plates:'1',shapes:[['box',-20.4,33,12,14,1,3,2],['box',8.4,33,12,14,1,3,2],['box',-22.6,0,19.4,35.5,0,8,1],['box',3.2,0,19.4,35.5,0,8,1],['box',-19.5,10.8,12.4,18.4,3,4,4],['box',7.1,10.8,12.4,18.4,3,4,4],['dot',-13.3,13.2,.8,2],['dot',-13.3,26.8,.8,2],['dot',13.3,13.2,.8,2],['dot',13.3,26.8,.8,2],['poly',[[-21,0],[-18.5,8.5],[-8,8.5],[-5.5,0]],1],['poly',[[5.5,0],[8,8.5],[18.5,8.5],[21,0]],1],['box',-18,0,9.4,6.5,0,2,.5],['box',8.6,0,9.4,6.5,0,2,.5],['box',-12.4,31,24.8,16,0,.6,4]]},
+{id:'little',name:'1W Little Legs',kind:'base',idea:1,bottom:'none',top:'1W',h:16,color:'navy',shapes:[['box',-9.5,3,6,9,1],['box',3.5,3,6,9,1],['line',-9.5,7.5,-3.5,7.5],['line',3.5,7.5,9.5,7.5],['box',-12.5,0,11.5,5,0,2.5,.6],['box',1,0,11.5,5,0,2.5,.6],['box',-12.5,11,25,5,0,.6,1]]},
+{id:'arch',name:'2W Arch Legs',kind:'base',idea:1,bottom:'none',top:'2W',h:32,w:84,color:'navy',shapes:[['path','M-25 30Q-36 22 -34 5H-22Q-23 17 -13 26Z',1],['path','M25 30Q36 22 34 5H22Q23 17 13 26Z',1],['line',-34,11,-22,11],['line',-32.5,17.5,-20.5,16],['line',-29.5,24,-17.5,21.5],['line',34,11,22,11],['line',32.5,17.5,20.5,16],['line',29.5,24,17.5,21.5],['box',-39,0,21,7,0,4,.6],['box',18,0,21,7,0,4,.6],['box',-25,24,50,8,0,.6,2]]},
+{id:'rocket',name:'2W Rocket',kind:'base',idea:1,bottom:'none',top:'2W',h:24,color:'coral',shapes:[['path','M-7 7Q-10 3 -5 0H5Q10 3 7 7Z','sun'],['box',-10,5,20,5,2,.5,1],['path','M-22 20Q-37 13 -35 0H-27Q-25 8 -14 9Z',1],['path','M22 20Q37 13 35 0H27Q25 8 14 9Z',1],['poly',[[-25,24],[25,24],[25,19],[15,8],[-15,8],[-25,19]],0],['line',-25,19,25,19],['dot',0,14,3,3]]},
+{id:'small',name:'2W 1H Block',file:'Part 1',kind:'body',bottom:'2W',top:'2W',h:8,lip:2,color:'sky',plates:'6',shapes:[['box',-25,0,50,8,0,.8,.8]]},
+{id:'tall',name:'2W 2H Block',file:'Part 1',kind:'body',bottom:'2W',top:'2W',h:16,lip:2,color:'olive',plates:'6',shapes:[['box',-25,0,50,16,0,.8,.8]]},
+{id:'radio',name:'2W 1H Radio Block',file:'2W body',kind:'body',bottom:'2W',top:'2W',h:8,lip:2,color:'olive',plates:'4 and 6',shapes:[['box',-25,0,50,8,0,.8,.8],['slot',-18,1,1,6,2],['slot',-15.5,1,1,6,2],['slot',-13,1,1,6,2],['slot',-10.5,1,1,6,2],['slot',-8,1,1,6,2],['slot',-5.5,1,1,6,2],['slot',-3,1,1,6,2],['dot',4.7,4,3,2],['dot',14.7,4,3,2]]},
+{id:'deco',name:'2W Deco Front',kind:'body',bottom:'2W',top:'2W',h:25,lip:2,color:'olive',plates:'3',holes:{deco:[0,2]},shapes:[['box',-25,0,50,25,0,.8,.8],['box',-17,2,34,23,2]]},
+{id:'btn',name:'1W Button Block',kind:'body',idea:1,bottom:'1W',top:'1W',h:16,lip:2,color:'orange',shapes:[['box',-12.5,0,25,16,0,.8,.8],['dot',-7,11,2.3,'red'],['dot',0,11,2.3,'sun'],['dot',7,11,2.3,3],['slot',-8,2.5,1,4,2],['slot',-5,2.5,1,4,2],['slot',-2,2.5,1,4,2],['slot',1,2.5,1,4,2],['slot',4,2.5,1,4,2],['slot',7,2.5,1,4,2]]},
+{id:'gauge',name:'2W Gauge Block',kind:'body',idea:1,bottom:'2W',top:'2W',h:16,lip:2,color:'sky',shapes:[['box',-25,0,50,16,0,.8,.8],['path','M-20 3A9 9 0 0 0 -2 3Z','cream'],['line',-11,3,-6.5,8.5],['line',-18.5,4.5,-17,5],['line',-11,11.5,-11,10],['line',-3.5,4.5,-5,5],['dot',6,8,3.2,'red'],['dot',15.5,8,3.2,'sun']]},
+{id:'skirt',name:'2W Skirt',kind:'body',idea:1,bottom:'2W',top:'2W',h:24,lip:2,color:'red',shapes:[['poly',[[-25,24],[25,24],[32,0],[-32,0]],0],['poly',[[-30.8,4],[30.8,4],[32,0],[-32,0]],1],['line',-30.8,4,30.8,4],['line',-23.3,4,-24,0],['line',-15.5,4,-16,0],['line',-7.8,4,-8,0],['line',0,4,0,0],['line',7.8,4,8,0],['line',15.5,4,16,0],['line',23.3,4,24,0],['dot',0,9,2,'sun'],['dot',0,14.5,2,'sun'],['dot',0,20,2,'sun']]},
+{id:'shoulders',name:'2W Shoulders',kind:'body',bottom:'2W',top:'2W',h:8,lip:2,color:'grape',plates:'4 and 6',holes:{small:[25,3],toolL:0,toolR:0},shapes:[['box',-25,0,50,8,0,.8,.8],['box',-26,1,2,4.4,2,.8,.8],['box',24,1,2,4.4,2,.8,.8]]},
+{id:'strongshoulders',name:'2W Strong Shoulders',kind:'body',bottom:'2W',top:'2W',h:16,lip:2,color:'coral',plates:'1',holes:{strong:[30,7],toolL:0,toolR:0},shapes:[['box',-30,0,8,16,1,3,3],['box',22,0,8,16,1,3,3],['box',-25,0,50,16,0,.8,.8],['box',-20.7,2.7,19.1,10.7,3,.6,.6],['box',1.6,2.7,19.1,10.7,3,.6,.6]]},
+{id:'wide',name:'1W-2W Strong',kind:'body',bottom:'1W',top:'2W',h:24,lip:2,join:true,color:'coral',plates:'1',shapes:[['poly',[[-13.5,0],[-16,2],[-25,17.4],[-25,24],[25,24],[25,17.4],[16,2],[13.5,0]],0],['poly',[[13.5,0],[16,2],[25,17.4],[25,24],[20,24],[20,17.4],[10,0]],1],['line',-25,17.4,25,17.4],['line',-9.8,0,-9.8,17.4],['line',9.8,0,9.8,17.4],['dot',-20.6,14.5,.8,2],['dot',-17.8,10,.8,2],['dot',-15.2,5.6,.8,2],['dot',20.6,14.5,.8,2],['dot',17.8,10,.8,2],['dot',15.2,5.6,.8,2],['dot',-7.5,15.4,.6,2],['dot',7.5,15.4,.6,2],['dot',-7.5,2,.6,2],['dot',7.5,2,.6,2]]},
+{id:'slim',name:'2W-1W Strong',kind:'body',bottom:'2W',top:'1W',h:8,lip:2,join:true,color:'grape',plates:'1',shapes:[['poly',[[-25,0],[-25,3.3],[-12.5,5.8],[-12.5,8],[12.5,8],[12.5,5.8],[25,3.3],[25,0]],0],['poly',[[25,0],[25,3.3],[12.5,5.8],[12.5,8],[9,8],[9,4.6],[20,2.4],[20,0]],1]]},
+{id:'neck',name:'2W Neck Shoulder',file:'2W Shoulder',kind:'body',bottom:'2W',top:'neck',h:12.5,size:'1H rounded, 12.5 mm',lip:2,join:true,color:'navy',plates:'3',shapes:[['box',-25,0,50,12.5,0,5,.6]]},
+{id:'armsattached',name:'2W Arms Attached',kind:'arm',bottom:'2W',top:'2W',h:8,lip:2,color:'grape',plates:'3',holes:{toolL:0,toolR:0},shapes:[['box',-37.5,.4,16,7.6,1,3.8,3.8],['box',21.5,.4,16,7.6,1,3.8,3.8],['poly',[[-37.9,1],[-37.9,8],[-34.4,8],[-33,4],[-29,4],[-27.6,8],[-24.6,8],[-24.6,1],[-27,-1],[-35.5,-1]],0],['poly',[[37.9,1],[37.9,8],[34.4,8],[33,4],[29,4],[27.6,8],[24.6,8],[24.6,1],[27,-1],[35.5,-1]],0],['box',-24,0,48,8,0,.8,.8]]},
+{id:'smallarms',name:'Small Arms',file:'Small Arm',kind:'arm',plug:'small',count:2,color:'grape',plates:'4'},
+{id:'strongarms',name:'Strong Arms',file:'Strong Arm',kind:'arm',plug:'strong',count:2,color:'grape',plates:'2'},
+{id:'plate',name:'Decorative Plate',kind:'front',plug:'deco',color:'olive',plates:'5',arts:['heart','gauge','spiral','lens','buttons','none'],shapes:[['box',-17,0,34,23,0]]},
+{id:'face',name:'Face Plate',file:'Face for 2W Head',kind:'front',plug:'face',color:'cream',plates:'4',arts:['smile','happy','wow','sleepy','none'],shapes:[['box',-17.4,0,34.8,19.8,0,5,5]]},
+{id:'onehead',name:'1W Head',kind:'head',bottom:'1W',top:'none',h:31.3,size:'2H rounded, 20 mm plus antenna',lip:2,color:'olive',plates:'2',shapes:[['box',-1.2,20,2.4,9.4,1],['dot',0,29.8,1.5,0],['poly',[[-3.8,20],[-1.2,22.6],[1.2,22.6],[3.8,20]],1],['box',-12.5,0,25,20.2,0,5,.6],['dot',0,7.6,7.4,3],['dot',0,7.6,5,0],['dot',0,7.6,3,2]]},
+{id:'twohead',name:'2W Head',kind:'head',bottom:'neck',top:'none',h:27,size:'25 mm tall',lip:6,color:'navy',plates:'3',shapes:[['box',-5,0,10,4,1],['poly',[[-25,11],[-25,18],[-19,20],[-19,9]],1],['poly',[[25,11],[25,18],[19,20],[19,9]],1],['box',-20,2,40,25,0,4,4],['dot',-8.2,16.4,5.8,2],['dot',8.4,16.4,4.3,2]]},
+{id:'facehead',name:'2W Head with Face Space',kind:'head',bottom:'2W',top:'none',h:28,size:'3H rounded, 28 mm',lip:2,color:'navy',plates:'4',holes:{face:[0,1.6],top:[0,28]},shapes:[['box',-25,0,50,28,0,5,.6],['box',-17.4,1.6,34.8,19.8,2,5,5]]},
+{id:'dome',name:'1W Dome Head',kind:'head',idea:1,bottom:'1W',top:'none',h:28,size:'3H rounded, 28 mm',lip:2,color:'orange',holes:{top:[0,28]},shapes:[['path','M-12.5 0V15.5A12.5 12.5 0 0 0 12.5 15.5V0Z',0],['line',-12.5,3.5,12.5,3.5],['path','M-9 13a9 7.3 0 1 0 18 0a9 7.3 0 1 0 -18 0Z','cream'],['dot',-4,14,1.6,2],['dot',4,14,1.6,2],['curve','M-2.5 10.5q2.5 -2.2 5 0']]},
+{id:'eye',name:'1W Big Eye Head',kind:'head',idea:1,bottom:'1W',top:'none',h:28,size:'3H rounded, 28 mm',lip:2,color:'green',holes:{top:[0,28]},shapes:[['box',-12.5,0,25,28,0,5,.6],['dot',0,16.5,8.8,'cream'],['dot',0,16.5,5.3,1],['dot',0,16.5,2.8,2],['dot',1.8,18.6,1,'cream'],['slot',-6.6,2.2,1.2,3.6,2],['slot',-3.6,2.2,1.2,3.6,2],['slot',-.6,2.2,1.2,3.6,2],['slot',2.4,2.2,1.2,3.6,2],['slot',5.4,2.2,1.2,3.6,2]]},
+{id:'ball',name:'Ball Topper',kind:'extra',idea:1,plug:'top',h:15,bottom:'peg',lip:6,color:'red',shapes:[['box',-1.2,0,2.4,9,1],['dot',0,11.4,3.6,0]]},
+{id:'prop',name:'Propeller Topper',kind:'extra',idea:1,plug:'top',h:10,bottom:'peg',lip:6,color:'sky',shapes:[['box',-1.5,0,3,7,1],['path','M0 8Q-10 13 -17 9Q-10 5 0 8Z',3],['path','M0 8Q10 13 17 9Q10 5 0 8Z',3],['dot',0,8,2.2,'red']]},
+{id:'dish',name:'Dish Topper',kind:'extra',idea:1,plug:'top',h:18,bottom:'peg',lip:6,color:'sky',shapes:[['box',-1.5,0,3,7,1],['path','M-9 14Q-6 3 6 6Z',0],['tube','M-2 10L4 16',1.2],['dot',4.5,16.5,1.6,'red']]},
+{id:'ears',name:'TV Ears Topper',kind:'extra',idea:1,plug:'top',h:17,bottom:'peg',lip:6,color:'navy',shapes:[['tube','M0 2L-9 15',1.4],['tube','M0 2L9 15',1.4],['dot',-9,15,2,'red'],['dot',9,15,2,'red'],['path','M-5 0A5 4.5 0 0 0 5 0Z',1]]},
+{id:'siren',name:'Light Topper',kind:'extra',idea:1,plug:'top',h:11.5,bottom:'peg',lip:6,color:'grape',shapes:[['path','M-5.5 2V6A5.5 5.5 0 0 0 5.5 6V2Z','sun'],['box',-7,0,14,2.8,1,.6,.4],['line',-2,5,-2,9]]},
+/* hand tools: the first shape is always the handle, starting at y = 0 */
+{id:'wrench',name:'Wrench',kind:'extra',idea:1,plug:'tool',h:26,color:'sky',shapes:[['box',-2.3,0,4.6,18,1,.5,1],['path','M-2 16Q-7 19 -5 26L-2 24V21H2V24L5 26Q7 19 2 16Z',3]]},
+{id:'wand',name:'Star Wand',kind:'extra',idea:1,plug:'tool',h:29,color:'grape',shapes:[['box',-2.3,0,4.6,16,1,.5,1],['path','M0 29L2.5 23.5L8.5 23L4 19L5.5 13L0 16.3L-5.5 13L-4 19L-8.5 23L-2.5 23.5Z','sun']]},
+{id:'flag',name:'Flag',kind:'extra',idea:1,plug:'tool',h:28,color:'red',shapes:[['box',-2.3,0,4.6,28,1,1.5,1],['path','M2.3 27Q9 30 18 26V15Q9 19 2.3 16Z',0]]},
+{id:'flower',name:'Flower',kind:'extra',idea:1,plug:'tool',h:28.5,color:'green',shapes:[['box',-2.3,0,4.6,16,1,.5,1],['dot',0,25,3.5,'red'],['dot',4.8,21.5,3.5,'red'],['dot',2.9,16,3.5,'red'],['dot',-2.9,16,3.5,'red'],['dot',-4.8,21.5,3.5,'red'],['dot',0,20,3,'sun']]}
+];
+const COLORS={coral:['Coral','#ff7a72'],red:['Red','#e8432e'],orange:['Orange','#ff8a3c'],gold:['Gold','#f5b42a'],olive:['Olive','#8b9a4b'],green:['Green','#35a86b'],sky:['Sky blue','#4db8e8'],navy:['Navy','#3451b8'],grape:['Purple','#a24bb0'],cream:['Cream','#ffe3b0'],white:['White','#fdfdfd'],grey:['Grey','#9aa6b8']};
+const UNIT=8,tallness=p=>p.size||(p.h?(p.h%UNIT?`${p.h} mm`:`${p.h/UNIT}H, ${p.h} mm`)+' tall':'');
+const LIP={'2W':43.8,'1W':18.8,neck:9.9,peg:4.6},MAX=16;
+const ART={heart:'<path class="red" d="M0 4.5C-12 11.5-9.5 19-5 19C-2.5 19-.8 17.5 0 15.8C.8 17.5 2.5 19 5 19C9.5 19 12 11.5 0 4.5Z"/>',
+smile:'<path class="o" d="M-7 12.500v1.800M7 12.500v1.800M-3.500 7.500q3.500-3 7 0"/>',
+happy:'<path class="o" d="M-9 12q2 3.500 4 0M5 12q2 3.500 4 0"/><path class="ink" d="M-5 8.500h10q-1-5.500-5-5.500t-5 5.500z"/>',
+wow:'<circle class="ink" cx="-7" cy="12.500" r="2"/><circle class="ink" cx="7" cy="12.500" r="2"/><circle class="ink" cy="6" r="2.300"/>',
+sleepy:'<path class="o" d="M-9 12.500q2-2.500 4 0M5 12.500q2-2.500 4 0M-2 6.500h4"/>',none:'',
+gauge:'<path class="tcream" d="M-11 6A11 11 0 0 0 11 6Z"/><path class="o" d="M-11 6A11 11 0 0 0 11 6ZM0 6L5.500 12.500M-8.500 8l1.600.7M0 15.500v-1.700M8.500 8l-1.600.7"/>',
+spiral:'<path class="o" style="stroke-width:1.500" d="M0 11.500a1.500 1.500 0 0 1 3 0a3.500 3.500 0 0 1-7 0a5.500 5.500 0 0 1 11 0a7.500 7.500 0 0 1-15 0"/>',
+lens:'<circle class="tcream" cy="11.500" r="8.500"/><circle class="o" cy="11.500" r="8.500"/><circle class="t1" cy="11.500" r="5.200"/><circle class="o" cy="11.500" r="5.200"/><circle class="ink" cy="11.500" r="2.500"/>',
+buttons:[-9,0,9].map((x,i)=>[7,16].map((y,j)=>`<circle class="t${['red','sun','cream'][(i+j)%3]}" cx="${x}" cy="${y}" r="2.700"/><circle class="o" cx="${x}" cy="${y}" r="2.700"/>`).join('')).join('')};
+/* names shown for each design. NEWART has no print file yet */
+const ARTNAME={heart:'Heart',gauge:'Gauge',spiral:'Spiral',lens:'Lens',buttons:'Buttons',smile:'Smile',happy:'Happy',wow:'Wow',sleepy:'Sleepy',none:'Plain'},NEWART=['gauge','spiral','lens','buttons'];
+const POSES=[0,100,145,-40];
+const $=i=>document.getElementById(i),P=Object.fromEntries(PARTS.map(p=>[p.id,p])),rnd=a=>a[Math.floor(Math.random()*a.length)],copy=x=>JSON.parse(JSON.stringify(x));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+
+/* ---------- drawing ---------- */
+const rr=(x,y,w,h,tl,tr,br,bl)=>{const X=x+w,Y=y+h;return`M${x+bl} ${y}H${X-br}Q${X} ${y} ${X} ${y+br}V${Y-tr}Q${X} ${Y} ${X-tr} ${Y}H${x+tl}Q${x} ${Y} ${x} ${Y-tl}V${y+bl}Q${x} ${y} ${x+bl} ${y}Z`};
+const box=(x,y,w,h,t=0,a=0,b=0)=>{a=Math.min(a,h/2,w/2);b=Math.min(b,h/2,w/2);const d=rr(x,y,w,h,a,a,b,b),s=Math.max(w*.1,a,b);
+ return`<path class="t${t}" d="${d}"/>`+(t<1&&w>9?`<path class="t1" d="${rr(x+w-s,y,s,h,0,a,b,0)}"/><path class="t3" d="${rr(x+Math.max(1.6,a*.6),y+h-3-a*.15,w*.42,1.400,.7,.7,.7,.7)}"/>`:'')+`<path class="o" d="${d}"/>`};
+const draw=s=>s.map(([k,...a])=>k=='box'?box(...a):k=='slot'?`<path class="t${a[4]}" d="M${a[0]} ${a[1]}h${a[2]}v${a[3]}h${-a[2]}z"/>`:k=='dot'?`<circle class="t${a[3]}" cx="${a[0]}" cy="${a[1]}" r="${a[2]}"/>${a[2]>1?`<circle class="o" cx="${a[0]}" cy="${a[1]}" r="${a[2]}"/>`:''}`:k=='path'?`<path class="t${a[1]}" d="${a[0]}"/><path class="o" d="${a[0]}"/>`:k=='curve'?`<path class="o" d="${a[0]}"/>`:k=='tube'?`<path d="${a[0]}" fill="none" stroke="#14285e" stroke-width="${a[1]+1.8}" stroke-linecap="round"/><path d="${a[0]}" fill="none" stroke="var(--c)" stroke-width="${a[1]}" stroke-linecap="round"/>`:k=='line'?`<path class="o thin" d="M${a[0]} ${a[1]}L${a[2]} ${a[3]}"/>`:`<path class="t${a[1]}" d="M${a[0].join('L')}Z"/>${a[1]==1&&a[0].length>5?'':`<path class="o" d="M${a[0].join('L')}Z"/>`}`).join('');
+/* Arms turn on their peg, as the real ones do. Points are [forward, up] from the peg. */
+const ARM={small:{e:[0,-14.4],h:[20,-4.7],r:4.6},strong:{e:[0,-23.4],h:[25.7,-25.3],r:7.5}};
+const turn=([f,z],t)=>{t*=Math.PI/180;return[f*Math.cos(t)-z*Math.sin(t),f*Math.sin(t)+z*Math.cos(t)]};
+const low=(k,t)=>Math.min(turn(ARM[k].e,t)[1],turn(ARM[k].h,t)[1])-ARM[k].r;
+const lift=(k,t,y)=>{for(let i=0;i<36&&low(k,t)+y<0;i++)t+=5;return t};
+function arm(k,t){const A=ARM[k],e=turn(A.e,t),h=turn(A.h,t),c=Math.abs(Math.cos(t*Math.PI/180)),s=Math.abs(Math.sin(t*Math.PI/180)),bar=(x,w,a,b,p)=>box(x,Math.min(a,b)-p,w,Math.abs(a-b)+2*p,1,1,1);let l;
+ if(k=='small')l=[[e[0]/2,bar(.8,3.8,0,e[1],1.5)],[(e[0]+h[0])/2,bar(.8,3.8,e[1],h[1],1.5)],[0,box(0,-4.4,5.4,8.8,0,2,2)],[e[0],box(.2,e[1]-3.700,5,7.400,0,2,2)],[h[0]+1,box(0,h[1]-4.6,5.4,9.2,0,2.200,2.200)+`<path class="o thin" d="M1.300 ${h[1]}h2.800"/>`]];
+ else{const n=turn([0,9.7],t),H=c*8.7+s*7.500,q=c*5+s*7;l=[[n[0]-1,box(3.300,n[1]-3.2,7.200,6.400,1,3,3)],[e[0]/2,bar(1,12.500,0,e[1],2)],[(e[0]+h[0])/2,bar(.8,9.500,e[1],h[1],4)],[0,box(0,-H+turn([0,1],t)[1],14,2*H,0,2.500,2.500)],[e[0],box(-1.500,e[1]-7.500,15.500,15,0,2,2)],[h[0]+1,box(-1.500,h[1]-q,14,2*q,0,4,4)]]}
+ return l.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')}
+const arms=(k,x,y,a,b)=>`<g transform="translate(${x} ${y})">${arm(k,b)}</g><g transform="translate(${-x} ${y}) scale(-1 1)">${arm(k,a)}</g>`;
+const col=c=>`style="--c:${(COLORS[c]||COLORS.grey)[1]}"`;
+const plugSvg=(g,p,xy,y,off=0)=>p.kind=='arm'?arms(p.plug,...xy,lift(p.plug,(g.a??POSES[g.pose||0])+off,y+xy[1]),lift(p.plug,(g.b??POSES[g.pose||0])-off,y+xy[1])):`<g transform="translate(${xy})">${draw(p.shapes)}${ART[g.art]||''}</g>`;
+/* A hand tool on item i. The hand hole in Strong Arms and 2W Arms Attached runs up and down, so tools stand up.
+   In Small Arms it runs left to right, so tools point out to the side. */
+const armOf=i=>i.plugs?.small?'small':i.plugs?.strong?'strong':null;
+function toolSvg(i,k,p,Y,off){const R=k.endsWith('R'),d=R?1:-1,put=(x,y,m,c)=>`<g transform="translate(${d*x} ${y}) scale(${d} 1) ${m}">${draw([['box',-2.3,c,4.6,p.shapes[0][4]-c,1,.5,.3],...p.shapes.slice(1)])}</g>`;
+ if(P[i.id].kind=='arm')return put(31.25,-2,'',5);
+ const a=armOf(i),g=i.plugs[a],[x,y]=P[i.id].holes[a],t=lift(a,(g[R?'b':'a']??POSES[g.pose||0])+(R?-off:off),Y+y),h=y+turn(ARM[a].h,t)[1];
+ if(a=='small')return put(x+1,h,'rotate(-90)',4.8);
+ /* always drawn upright so it stays in view, even when a raised arm would tip it to the front */
+ const c=Math.abs(Math.cos(t*Math.PI/180));return put(x+5.5,h-5,'',10+(1-c)*2)}
+/* side view of one arm, for the parts tray */
+function sideArm(k){const A=ARM[k],w=k=='small'?4.5:11,d=`M0 0L${A.e}L${A.h}`,j=(p,r,t)=>`<circle class="t${t}" cx="${p[0]}" cy="${p[1]}" r="${r}"/><circle class="o" cx="${p[0]}" cy="${p[1]}" r="${r}"/>`;
+ return`<g transform="translate(-10 ${k=='small'?20:33})"><path d="${d}" fill="none" stroke="#14285e" stroke-width="${w+1.8}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="var(--c)" stroke-width="${w}" stroke-linejoin="round"/>${k=='small'?j([0,0],4.6,0)+j(A.e,4,0)+j(A.h,4.6,0)+j(A.h,2.3,2):box(-3,8,6,5,1,3,0)+box(-7,-7.8,14,17.5,0,2.5,2.5)+j(A.e,8.2,0)+j(A.e,5.2,1)+box(A.h[0]-7,A.h[1]-5,14,10,0,4,4)}</g>`}
+/* one part alone, with its lip showing */
+const cardShapes=(p,art)=>p.shapes?(p.lip?box(-LIP[p.bottom]/2,-p.lip,LIP[p.bottom],p.lip+1,2):'')+draw(p.shapes)+(p.arts?ART[art||p.arts[0]]:''):sideArm(p.plug);
+const icon=(p,c,art)=>{const H=p.h||(p.plug=='strong'?52:p.plug=='small'?36:23),l=p.lip||0,w=p.w||(p.kind=='extra'?46:art?40:78),h=Math.max(H+l+4,p.kind=='extra'||art?24:36),b=p.plug=='strong'?0:-l-2;return`<svg viewBox="${-w/2} ${-b-h-(p.plug=='strong'?4:0)} ${w} ${h+(p.plug=='strong'?6:0)}" aria-hidden="true"><g transform="scale(1 -1)" ${col(c)}>${cardShapes(p,art)}</g></svg>`};
+const height=l=>l.reduce((n,i)=>n+P[i.id].h+(i.plugs?.top?P[i.plugs.top.id].h:0),0);
+/* drawing width: wider when a hand holds a tool */
+const span=l=>Math.max(100,...l.map(i=>i.plugs?.toolL||i.plugs?.toolR?(i.plugs.small?118:112):0));
+function robot(l,live){let y=0;return l.map(i=>{const p=P[i.id],Y=y;y+=p.h;
+ const plugs=Object.entries(i.plugs||{}).map(([k,g])=>`<g class="plug" ${live?`data-uid="${i.uid}" data-plug="${k}" tabindex="0" role="button" aria-label="${P[g.id].name}"`:''} ${col(g.color)}>${P[g.id].plug=='tool'?toolSvg(i,k,P[g.id],Y,live?swing:0):plugSvg(g,P[g.id],p.holes[k],Y,live?swing:0)}</g>`).join('');
+ return`<g transform="translate(0 ${Y})"><g class="part${live&&fresh.has(i.uid)?' new':''}"><g ${live?`data-uid="${i.uid}" tabindex="0" role="button" aria-label="${p.name}"`:''} ${col(i.color)}>${draw(p.shapes)}</g>${plugs}</g></g>`}).join('')}
+const thumb=l=>{const h=Math.max(height(l)+8,70),w=span(l)-8;return`<svg viewBox="${-w/2} ${-h+2} ${w} ${h}" aria-hidden="true"><g transform="scale(1 -1)">${robot(l)}</g></svg>`};
+
+/* ---------- which parts fit ---------- */
+let uid=1,bot=[],sel=null,past=[],next=[],tab='base',fresh=new Set(),swing=0,saved=[],sayT;
+const make=(id,color,extra)=>({uid:uid++,id,color:color||P[id].color,...extra});
+function path(a,b){if(a==b)return[];const q=[[a,[]]],seen=new Set([a]);while(q.length){const[j,l]=q.shift();for(const p of PARTS)if(p.join&&p.bottom==j&&!seen.has(p.top)){if(p.top==b)return[...l,p.id];seen.add(p.top);q.push([p.top,[...l,p.id]])}}return null}
+/* Join every pair of parts, adding size changers where needed. null = cannot fit. */
+function fit(l){const spare=l.filter(i=>i.auto),out=[];for(const i of l.filter(i=>!i.auto)){const a=out.at(-1);if(a){const way=path(P[a.id].top,P[i.id].bottom);if(!way||P[a.id].top=='none')return null;for(const id of way){const k=spare.findIndex(s=>s.id==id);out.push(k<0?make(id,i.color,{auto:1}):spare.splice(k,1)[0])}}out.push(i)}return out}
+const kindOf=i=>P[i.id].bottom=='none'?'base':P[i.id].top=='none'?'head':'body';
+function say(t){$('say').textContent=t;clearTimeout(sayT);sayT=setTimeout(()=>$('say').textContent='',4200)}
+function commit(l,pick,msg){const f=fit(l);if(!f)return say('Those parts do not fit together.'),false;if(f.length>MAX&&f.length>bot.length)return say('That robot is as tall as it can go. Take a part off first.'),false;
+ const had=new Set(bot.map(i=>i.uid)),added=f.filter(i=>i.auto&&!l.includes(i)&&!had.has(i.uid)).map(i=>P[i.id].name);
+ past.push(JSON.stringify(bot));if(past.length>80)past.shift();next=[];fresh=new Set(f.filter(i=>!had.has(i.uid)).map(i=>i.uid));bot=f;sel=pick||null;render();fresh.clear();
+ if(added.length)say(`Added ${added.join(' and ')} so the parts fit.`);else say(msg||'');return true}
+/* toolL and toolR both take a 'tool'. Hands only count when the arms are on. */
+const plugType=k=>k.replace(/[LR]$/,'');
+const slots=i=>Object.keys(P[i.id].holes||{}).filter(k=>plugType(k)!='tool'||P[i.id].kind=='arm'||armOf(i));
+const plugged=p=>({id:p.id,color:p.color,...(p.arts?{art:p.arts[0]}:p.kind=='arm'?{pose:0}:{})});
+function plugIn(id){const p=P[id];let l=copy(bot),msg;const find=()=>{const all=l.flatMap(i=>slots(i).filter(k=>plugType(k)==p.plug).map(k=>({i,k})));return all.filter(o=>!o.i.plugs?.[o.k]).at(-1)||(p.kind!='arm'&&(all.find(o=>sel&&o.i.uid==sel.uid&&o.k==sel.plug)||all.at(-1)))};
+ let o=find();
+ if(!o){let h;const bare=p.plug=='tool'&&l.find(i=>P[i.id].holes?.small||P[i.id].holes?.strong);
+  if(bare){const a=PARTS.find(q=>q.kind=='arm'&&q.plug&&P[bare.id].holes[q.plug]);bare.plugs={...bare.plugs,[a.plug]:plugged(a)};msg=`Added ${a.name} to hold it.`}
+  else if(p.plug=='top'){const under=l.filter(i=>!i.auto&&kindOf(i)!='head').at(-1),had=l.some(i=>kindOf(i)=='head');h=make(under&&P[under.id].top=='1W'?'dome':'facehead');if(h.id=='facehead')h.plugs={face:plugged(P.face)};msg=had?`Changed the head to ${P[h.id].name}. It has a hole on top.`:`Added ${P[h.id].name} to hold it.`}
+  else{h=make(p.plug=='tool'?'armsattached':PARTS.find(q=>q.holes?.[p.plug]).id);msg=`Added ${P[h.id].name} to hold it.`}
+  if(h)l=place(l,h);o=find()}
+ o.i.plugs={...o.i.plugs,[o.k]:plugged(p)};if(commit(l,{uid:o.i.uid,plug:o.k})&&msg)say($('say').textContent?`${msg} ${$('say').textContent}`:msg)}
+function place(l,it,at){const p=P[it.id],k=kindOf(it);
+ if(k=='base')return[it,...l.filter(i=>kindOf(i)!='base')];
+ if(k=='head'){l=l.filter(i=>kindOf(i)!='head');if(p.bottom!='neck')l=l.filter(i=>P[i.id].top!='neck');return[...l,it]}
+ if(p.top=='neck'){l=l.filter(i=>P[i.id].top!='neck'||i.auto);const h=l.at(-1);if(h&&kindOf(h)=='head'){if(P[h.id].bottom!='neck')l[l.length-1]=make('twohead',h.color);l.splice(-1,0,it)}else l.push(it);return l}
+ let cap=l.findIndex(i=>['none','neck'].includes(P[i.id].top));if(cap<0)cap=l.length;
+ const min=l[0]&&kindOf(l[0])=='base'?1:0;at=Math.max(min,Math.min(at??cap,cap));l.splice(at,0,it);return l}
+function add(id,at){if(P[id].plug)return plugIn(id);const it=make(id);if(at==null&&sel){const k=bot.findIndex(i=>i.uid==sel.uid);if(k>=0)at=k+1}
+ commit(place(copy(bot),it,at),matchMedia('(max-width:660px)').matches?null:{uid:it.uid})}
+function moveTo(u,at){const l=copy(bot),k=l.findIndex(i=>i.uid==u),it=l[k];if(it.auto||kindOf(it)!='body')return render();l.splice(k,1);commit(place(l,it,at>k?at-1:at),{uid:u})}
+function step(d){const l=copy(bot).filter(i=>!i.auto),k=l.findIndex(i=>i.uid==sel.uid);[l[k],l[k+d]]=[l[k+d],l[k]];commit([...l,...copy(bot).filter(i=>i.auto)],sel)}
+const canStep=d=>{const l=bot.filter(i=>!i.auto),k=l.findIndex(i=>i.uid==sel.uid),o=l[k+d];if(k<0||!o||kindOf(l[k])!='body'||kindOf(o)!='body')return false;const m=[...l];[m[k],m[k+d]]=[m[k+d],m[k]];const u=uid,ok=!!fit(copy(m));uid=u;return ok};
+function takeOff(s){const l=copy(bot),i=l.find(x=>x.uid==s.uid);if(!i)return;if(s.plug){delete i.plugs[s.plug];if(!slots(i).includes('toolL')){delete i.plugs.toolL;delete i.plugs.toolR}return commit(l)}
+ if(i.auto)return render(),say(`${P[i.id].name} joins the two sizes, so it has to stay.`);commit(l.filter(x=>x!=i))}
+function change(fn){const l=copy(bot),i=l.find(x=>x.uid==sel.uid);fn(sel.plug?i.plugs[sel.plug]:i);commit(l,sel)}
+
+/* ---------- screen ---------- */
+let view={x:0,y:0,s:1};
+function paint(gap){const el=$('bot'),W=el.clientWidth||300,H=el.clientHeight||300,foot=W<660&&innerWidth<=660?62:78,tall=height(bot);
+ const s=Math.min((H-foot-14)/Math.max(tall+12,92),W/span(bot));view={W,H,foot,s};
+ el.setAttribute('viewBox',`${-W/2/s} ${-(H-foot)/s} ${W/s} ${H/s}`);
+ let g='';if(gap!=null){const y=height(bot.slice(0,gap));g=`<rect x="-32" y="${y-1.500}" width="64" height="3" rx="1.500" fill="#fff" stroke="#e8432e"/>`}
+ el.innerHTML=`<g transform="scale(1 -1)"><ellipse cy="-3" rx="46" ry="6" fill="#14285e"/><ellipse cy="-1.500" rx="46" ry="6" fill="#e8432e"/><ellipse cy="-1" rx="36" ry="4" fill="#ff8a3c"/>${robot(bot,true)}${g}</g>`;
+ if(sel){const n=el.querySelector(sel.plug?`[data-uid="${sel.uid}"][data-plug="${sel.plug}"]`:`[data-uid="${sel.uid}"]:not([data-plug])`);if(n){const c=n.cloneNode(true);c.querySelectorAll('.o').forEach(o=>o.setAttribute('class','sel'));const back=document.createElementNS('http://www.w3.org/2000/svg','g');[...c.querySelectorAll('.sel')].forEach(o=>{let q=o.parentNode,t='';while(q!=c){t=(q.getAttribute('transform')||'')+' '+t;q=q.parentNode}o.setAttribute('transform',t);back.append(o)});n.prepend(back)}}}
+function render(){const f=document.activeElement?.dataset||{},key=f.uid?[f.uid,f.plug]:null;
+ if(sel){const i=bot.find(x=>x.uid==sel.uid);if(!i||(sel.plug&&!i.plugs?.[sel.plug]))sel=null}
+ editor();paint();
+ if(key)$('bot').querySelector(`[data-uid="${key[0]}"]`+(key[1]?`[data-plug="${key[1]}"]`:':not([data-plug])'))?.focus({preventScroll:true});
+ $('undo').disabled=!past.length;$('redo').disabled=!next.length;$('list').disabled=!bot.length;$('wave').disabled=!bot.some(i=>i.plugs?.small||i.plugs?.strong);
+ $('size').textContent=bot.length?`${Math.round(height(bot))} mm tall`:'Pick a base to start';
+ try{localStorage.setItem('modbots.now',JSON.stringify(bot))}catch{}}
+const ideaOf=(p,art)=>p.idea||NEWART.includes(art);
+function editor(){const e=$('edit');e.hidden=!sel;$('side').classList.toggle('editing',!!sel);if(!sel){e.innerHTML='';return}
+ const i=bot.find(x=>x.uid==sel.uid),it=sel.plug?i.plugs[sel.plug]:i,p=P[it.id],id=document.activeElement?.id;
+ e.innerHTML=`<div class="row"><h2>${p.name}</h2><button id="done">Done</button></div>${p.h?`<p>${tallness(p)}${ideaOf(p,it.art)?'. New idea, no print file yet':''}</p>`:''}${it.auto?'<p>This part joins two sizes. It was added so your robot fits.</p>':''}
+ <div class="row">${Object.entries(COLORS).map(([k,c])=>`<button class="dab" id="c-${k}" data-color="${k}" style="background:${c[1]}" aria-label="${c[0]}" aria-pressed="${it.color==k}"></button>`).join('')}</div>
+ <div class="row">${p.plug&&p.kind=='arm'?'<button id="pose" class="sun">Move arms</button>':''}${p.arts?p.arts.map(a=>`<button class="pick" id="art-${a}" data-art="${a}" aria-label="${ARTNAME[a]}" aria-pressed="${it.art==a}">${icon(p,it.color,a)}</button>`).join(''):''}${!sel.plug&&kindOf(it)=='body'&&!it.auto?`<button id="up" ${canStep(1)?'':'disabled'}>Up</button><button id="down" ${canStep(-1)?'':'disabled'}>Down</button>`:''}${it.auto?'':'<button id="off" class="hot">Take off</button>'}</div>`;
+ if(id)$(id)?.focus({preventScroll:true})}
+$('edit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.art)return change(g=>g.art=b.dataset.art);if(b.dataset.color)return change(i=>i.color=b.dataset.color);
+ ({done(){sel=null;render()},up(){step(1)},down(){step(-1)},off(){takeOff(sel)},pose(){change(g=>g.pose=((g.pose||0)+1)%POSES.length)}})[b.id]?.()});
+const TABS={base:'Bases',body:'Bodies',arm:'Arms',head:'Heads',extra:'Extras'};
+function tray(){$('tabs').innerHTML=Object.entries(TABS).map(([k,n])=>`<button data-tab="${k}" aria-pressed="${k==tab}">${n}</button>`).join('');
+ const mine=PARTS.filter(p=>p.kind==tab||(p.kind=='front'&&tab==(p.plug=='face'?'head':'body')));
+ $('tray').innerHTML=mine.map(p=>`<button class="card" data-add="${p.id}">${p.idea?'<i>New</i>':''}${icon(p,p.color)}<span>${p.name}</span>${p.h?`<small>${tallness(p)}</small>`:p.arts?`<small>${p.arts.length} designs</small>`:''}</button>`).join('');$('tray').scrollTo(0,0)}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.tab;tray();$('tabs').querySelector('[aria-pressed=true]').focus()}});
+
+/* ---------- drag and tap ---------- */
+let drag=null,quiet=false;
+const overStage=e=>{const r=$('stage').getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom};
+const gapAt=e=>{const r=$('bot').getBoundingClientRect(),y=(r.bottom-view.foot-e.clientY)/view.s;let b=0,d=1e9,h=0;for(let i=0;i<=bot.length;i++){if(Math.abs(h-y)<d){d=Math.abs(h-y);b=i}if(bot[i])h+=P[bot[i].id].h}return b};
+addEventListener('pointerdown',e=>{if(e.button||drag)return;const c=e.target.closest?.('#tray [data-add]'),s=e.target.closest?.('#bot [data-uid]');quiet=false;if(c)drag={id:c.dataset.add};else if(s){const i=bot.find(x=>x.uid==s.dataset.uid);drag={s:{uid:+s.dataset.uid,plug:s.dataset.plug},id:s.dataset.plug?i.plugs[s.dataset.plug].id:i.id,color:(s.dataset.plug?i.plugs[s.dataset.plug]:i).color}}else return;drag.x=e.clientX;drag.y=e.clientY;drag.p=e.pointerId});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!=drag.p)return;if(!drag.el){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<9)return;drag.el=document.createElement('div');drag.el.className='ghost';drag.el.innerHTML=icon(P[drag.id],drag.color||P[drag.id].color);document.body.append(drag.el)}
+ drag.el.style.left=e.clientX+'px';drag.el.style.top=e.clientY+'px';const p=P[drag.id],g=overStage(e)&&!p.plug&&p.bottom!='none'&&p.top!='none'?gapAt(e):null;if(g!==drag.g){drag.g=g;paint(g)}});
+const end=(e,ok)=>{if(!drag||e.pointerId!=drag.p)return;const d=drag;drag=null;if(!d.el)return;d.el.remove();quiet=true;setTimeout(()=>quiet=false);paint();if(!ok)return;if(d.s){if(!overStage(e))takeOff(d.s);else if(d.g!=null)moveTo(d.s.uid,d.g)}else if(overStage(e))add(d.id,d.g??undefined)};
+addEventListener('pointerup',e=>end(e,true));addEventListener('pointercancel',e=>end(e,false));
+$('tray').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b&&!quiet)add(b.dataset.add)});
+const pick=t=>{const s=t.closest('[data-uid]');sel=s?{uid:+s.dataset.uid,plug:s.dataset.plug}:null;render()};
+$('bot').addEventListener('click',e=>{if(!quiet)pick(e.target)});
+$('bot').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(e.target)}});
+addEventListener('keydown',e=>{if(e.target.matches('input')||document.querySelector('dialog[open]'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='z'){e.preventDefault();e.shiftKey?hop(next,past):hop(past,next)}else if(sel&&(e.key=='Delete'||e.key=='Backspace')){e.preventDefault();takeOff(sel)}else if(e.key=='Escape'&&sel){sel=null;render()}});
+function hop(a,b){if(!a.length)return;b.push(JSON.stringify(bot));bot=JSON.parse(a.pop());say('');render()}
+$('undo').onclick=()=>hop(past,next);$('redo').onclick=()=>hop(next,past);
+$('wave').onclick=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return say('Hello!');if(swing)return;const t0=performance.now();say('Hello!');const f=t=>{const k=(t-t0)/1800;swing=k<1?45*Math.sin(k*Math.PI*6)*Math.sin(k*Math.PI)+.001:0;if(!drag)paint();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+$('rand').onclick=()=>{const kit=[0,1,2].map(()=>rnd(Object.keys(COLORS))),c=()=>rnd(kit),b=k=>rnd(PARTS.filter(p=>p.kind==k&&!p.plug)).id;let l=[make(b('base'),c())];
+ const mid=['small','tall','radio','gauge','skirt','deco','shoulders','strongshoulders','armsattached'],n=1+Math.floor(Math.random()*3);for(let k=0;k<n;k++){const id=rnd(mid);if(['shoulders','strongshoulders','armsattached'].some(a=>a==id&&l.some(i=>['shoulders','strongshoulders','armsattached'].includes(i.id))))continue;l.push(make(id,c()))}
+ if(!l.some(i=>/shoulders|armsatt/.test(i.id)))l.push(make(rnd(['shoulders','strongshoulders','armsattached']),c()));l.push(make(b('head'),c()));
+ if(P[l[0].id].top=='1W'&&Math.random()<.5)l.splice(1,0,make('btn',c()));
+ for(const i of l)for(const k in P[i.id].holes||{}){const t=plugType(k);if(!slots(i).includes(k)||(t=='tool'&&Math.random()<.65)||(t=='top'&&Math.random()<.25))continue;const p=rnd(PARTS.filter(q=>q.plug==t));i.plugs={...i.plugs,[k]:{id:p.id,color:k=='face'?'cream':c(),...(p.arts?{art:rnd(p.arts.slice(0,-1))}:p.kind=='arm'?{pose:rnd([0,1,3])}:{})}}}commit(l)};
+
+/* ---------- starters, saving, parts list ---------- */
+const S=(id,color,plugs)=>({id,color,...(plugs?{plugs}:{})});
+const STARTERS=[['Rocket Bot',[S('rocket','coral'),S('deco','cream',{deco:{id:'plate',color:'sky',art:'gauge'}}),S('armsattached','coral',{toolR:{id:'wand',color:'grape'}}),S('facehead','grape',{face:{id:'face',color:'cream',art:'happy'},top:{id:'prop',color:'sky'}})]],
+['Button Bot',[S('little','navy'),S('btn','orange'),S('btn','sky'),S('dome','orange',{top:{id:'ball',color:'red'}})]],
+['Heart Bot',[S('treads','gold'),S('deco','olive',{deco:{id:'plate',color:'olive',art:'heart'}}),S('armsattached','grape'),S('neck','navy'),S('twohead','navy')]],
+['Strong Bot',[S('stronglegs','coral'),S('wide','coral'),S('strongshoulders','coral',{strong:{id:'strongarms',color:'grape',pose:0}}),{...S('slim','grape'),auto:1},S('onehead','olive')]],
+['Face Bot',[S('legs','navy'),S('radio','olive'),S('shoulders','olive',{small:{id:'smallarms',color:'grape',pose:3}}),S('facehead','navy',{face:{id:'face',color:'cream',art:'smile'}})]]];
+/* Only known parts and colors get through, whatever was stored. */
+function clean(l){if(!Array.isArray(l))return null;const out=[];for(const i of l.slice(0,MAX)){if(!i||!Object.hasOwn(P,i.id)||P[i.id].plug)return null;const o=make(i.id,Object.hasOwn(COLORS,i.color)?i.color:null);if(i.auto)o.auto=1;for(const k in P[i.id].holes||{}){const g=i.plugs?.[k],p=g&&Object.hasOwn(P,g.id)&&P[g.id];if(p&&p.plug==plugType(k)&&slots(o).includes(k))o.plugs={...o.plugs,[k]:{id:p.id,color:Object.hasOwn(COLORS,g.color)?g.color:p.color,...(p.arts?{art:p.arts.includes(g.art)?g.art:p.arts[0]}:p.kind=='arm'?{pose:POSES[g.pose]!=null?+g.pose:0}:{})}}}out.push(o)}return fit(out)}
+let store=null;const localGet=()=>{try{return JSON.parse(localStorage.getItem('modbots.saved'))||[]}catch{return[]}},localSet=l=>{try{localStorage.setItem('modbots.saved',JSON.stringify(l));return true}catch{return false}};
+function shelf(){const cards=(l,mine)=>l.map((b,k)=>`<div><button class="card" data-load="${k}">${thumb(b.parts)}<span>${esc(b.name)}</span></button>${mine?`<button data-del="${k}" aria-label="Delete ${esc(b.name)}">Delete</button>`:''}</div>`).join('');
+ $('saved').innerHTML=cards(saved,1);$('none').hidden=saved.length>0;$('starters').innerHTML=cards(STARTERS.map(s=>({name:s[0],parts:clean(s[1])})))}
+const setSaved=l=>{saved=l.map(b=>({key:String(b.key),name:String(b.name||'Robot').slice(0,24),at:+b.at||0,parts:clean(b.parts)})).filter(b=>b.parts?.length).sort((a,b)=>b.at-a.at);if($('dBots').open)shelf()};
+$('mine').onclick=()=>{shelf();$('dBots').showModal()};
+$('saveForm').addEventListener('submit',async e=>{e.preventDefault();if(!bot.length)return;const b={key:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:$('botName').value.trim()||rnd(['Bolt','Sprocket','Rocket','Gizmo','Cosmo','Beep'])+' '+(saved.length+1),at:Date.now(),parts:copy(bot)};
+ try{if(store)await store.set(b);else if(!localSet([...localGet(),b]))throw 0;if(!saved.some(s=>s.key==b.key))setSaved([...saved,b]);$('botName').value='';$('none').textContent='No saved robots yet.'}catch{$('none').hidden=false;$('none').textContent='That did not save. Please try again.'}});
+let sure=null;
+$('saved').addEventListener('click',async e=>{const d=e.target.closest('[data-del]');if(d){const b=saved[d.dataset.del];if(sure!=b.key){sure=b.key;d.textContent='Really delete?';d.classList.add('hot');return}sure=null;try{if(store)await store.del(b.key);else localSet(localGet().filter(x=>x.key!=b.key));setSaved(saved.filter(x=>x.key!=b.key))}catch{d.textContent='Try again'}return}load(e,saved)});
+$('starters').addEventListener('click',e=>load(e,STARTERS.map(s=>({parts:s[1]}))));
+const load=(e,l)=>{const b=e.target.closest('[data-load]');if(b){$('dBots').close();commit(clean(copy(l[b.dataset.load].parts)))}};
+$('list').onclick=()=>{const m=new Map();for(const i of bot)for(const g of[i,...Object.values(i.plugs||{})]){const k=g.id+g.color+(g.art||''),p=P[g.id];m.set(k,{p,c:g.color,art:g.art,n:(m.get(k)?.n||0)+(p.count||1)})}
+ $('print').innerHTML=[...m.values()].map(({p,c,n,art})=>`<li>${icon(p,c,art)}<span>${p.name}${art?`, ${ARTNAME[art]}`:''}<small>${COLORS[c][0]}, ${ideaOf(p,art)?'new idea, no print file yet':`plate ${p.plates}`}${p.count?', left and right':''}${p.file&&!ideaOf(p,art)?`. Called ${p.file} in the file`:''}</small></span><b>${n}</b></li>`).join('');$('dList').showModal()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+$('stars').innerHTML=[[90,170,16],[330,130,10],[420,170,14],[200,290,9],[500,110,9],[760,130,12],[380,380,9],[720,400,10]].map(([x,y,r])=>[0,45,90,135].map(a=>`<path d="M${-r*(a%90?.6:1)} 0H${r*(a%90?.6:1)}" transform="translate(${x} ${y}) rotate(${a})"/>`).join('')).join('');
+const ro=new ResizeObserver(()=>paint());ro.observe($('bot'));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({bot,tab,name:$('botName').value}));
+const start=d=>{let l=clean(d?.bot);if(!l)try{l=clean(JSON.parse(localStorage.getItem('modbots.now')))}catch{}bot=l?.length?l:clean(STARTERS.find(s=>s[0]=='Heart Bot')[1]);if(d?.tab in TABS)tab=d.tab;$('botName').value=d?.name||'';tray();render()};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+setSaved(localGet());
+(async()=>{try{const[db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);const id=await user?.id();if(!db||!id)return;const c='data/users/'+id;
+ store={set:b=>db.doc(c+'/'+b.key).set(copy(b)),del:k=>db.doc(c+'/'+k).delete()};
+ for(const b of localGet()){await store.set(b);localSet(localGet().filter(x=>x.key!=b.key))}
+ db.collection(c).onSnapshot(s=>setSaved(s.docs.map(d=>d.data())),()=>{})}catch(e){console.warn(e)}})();
+window.modbots={PARTS,P,fit,clean,place,make,get bot(){return bot},commit,add}
+}
+</script></body></html>
